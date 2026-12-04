@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AppShell } from "@/components/shell/app-shell";
 import { loadShellContext } from "@/lib/supabase/shell-context";
+import { PRIVATE_ROBOTS } from "@/lib/site";
+
+/** Signed in: never indexed, on any deployment (D047). */
+export const metadata: Metadata = { robots: PRIVATE_ROBOTS };
 
 export const dynamic = "force-dynamic";
 

@@ -84,6 +84,7 @@ src/app/
   favicon.ico (16, 32, 48 inside)   icon.png (32)   apple-icon.png (180)   icon.svg (the favicon mark)
   opengraph-image.tsx   (BUILD-PLAN 2.2; 1200×630: navy-900 ground, primary white logo top-left, the landing
                          headline in display 600 white, a meter ring bottom-right at 6% white)
+  fonts/Figtree-600.woff (the same weight as WOFF, for the card renderer, which cannot read WOFF2)
 ```
 
 PNG exports at 16, 32, 180, 192, 512 and 1024. A `/dev/brand` page (Preview only) shows every variation

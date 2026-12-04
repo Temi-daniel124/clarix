@@ -226,7 +226,7 @@ Read: `docs/BRAND.md`.
   only. The icons also move from the old `#16A57A` to the `emerald-500` token. The manifest still
   lists the SVG icons; its PNG icons and wording are 2.2.
 
-### ☐ 2.2 SEO and app files (D047)
+### ☑ 2.2 SEO and app files (D047)
 - `src/app/sitemap.ts`, `src/app/robots.ts`, update `src/app/manifest.ts` (name "Clarix", description
   without salary language, PNG icons, shortcuts "Apply for a loan" and "Record a payment"),
   `src/app/opengraph-image.tsx` (1200×630 navy card, primary logo, headline), per-page `metadata`,
@@ -235,6 +235,15 @@ Read: `docs/BRAND.md`.
   `Disallow: /` and `noindex` everywhere.
 - **Accept when:** `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest` and `/opengraph-image`
   return correct content on the Preview; a WhatsApp link preview of the Preview URL shows the card.
+- **Built (r2/2-2-seo-app-files):** `src/lib/site.ts` (`siteUrl()`, `isIndexable()`, the public and
+  private path lists, unit-tested); `robots.ts` (`Disallow: /` off Production; on Production the
+  signed-in areas are disallowed and the sitemap named), `sitemap.ts` (the four public pages),
+  `manifest.ts` (name "Clarix", the PNG icons, both shortcuts, canvas splash), `opengraph-image.tsx`
+  (Figtree 600 from a WOFF copy, since the renderer cannot read WOFF2). The root layout sets
+  `metadataBase` and `noindex` off Production; every signed-in layout and page says `noindex`
+  everywhere; `/`, `/privacy`, `/login`, `/signup` carry canonicals; `/` has the blueprint's title
+  and the Organization and SoftwareApplication JSON-LD. On a Preview the site URL is the Preview's
+  own branch address, so its link preview finds its own card.
 
 ---
 

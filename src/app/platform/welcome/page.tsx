@@ -6,9 +6,10 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/clarix/logo";
 import { loadStaffContext } from "@/lib/supabase/staff-context";
 import { landingPathFor } from "@/lib/staff";
+import { PRIVATE_ROBOTS } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Welcome to Clarix platform administration" };
+export const metadata: Metadata = { title: "Welcome to Clarix platform administration", robots: PRIVATE_ROBOTS };
 
 /**
  * Welcome to Clarix Platform Administration (super-admin blueprint 2.1).

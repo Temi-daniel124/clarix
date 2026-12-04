@@ -3,6 +3,7 @@ import { availableDemoRoles, DEMO_ROLE_LABELS } from "@/lib/demo-sign-in";
 import { LogInForm } from "./login-form";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/login" },
   title: "Sign in",
   description: "Sign in to Clarix to see every cooperative you belong to in one place.",
 };

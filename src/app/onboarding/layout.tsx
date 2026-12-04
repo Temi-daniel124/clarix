@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/clarix/logo";
+import { PRIVATE_ROBOTS } from "@/lib/site";
+
+/** Signed in: never indexed, on any deployment (D047). */
+export const metadata: Metadata = { robots: PRIVATE_ROBOTS };
 
 /**
  * Shell for the onboarding sequence (blueprint 2.1–2.5).

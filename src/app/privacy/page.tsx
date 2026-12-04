@@ -5,6 +5,7 @@ import { Logo } from "@/components/clarix/logo";
 import { SUPPORT_EMAIL } from "@/lib/support";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy notice",
   description:
     "How Clarix collects, uses and protects salary information, staff ID numbers and payslip documents under the Nigeria Data Protection Act 2023.",
