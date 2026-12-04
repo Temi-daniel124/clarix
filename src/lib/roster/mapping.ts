@@ -153,8 +153,8 @@ export type PreparedRow = {
 };
 
 export type PrepareOptions = {
-  /** `organizations.employee_id_pattern`: the same rule employee onboarding validates against. */
-  employeeIdPattern: string;
+  /** The cooperative's member ID pattern (D034), or null for any non-empty ID. */
+  employeeIdPattern: string | null;
 };
 
 /**
@@ -257,7 +257,8 @@ export function parseAmount(raw: string): number | null {
   return Math.round(value * 100) / 100;
 }
 
-function safePattern(pattern: string): RegExp | null {
+function safePattern(pattern: string | null): RegExp | null {
+  if (pattern === null) return null;
   try {
     return new RegExp(pattern);
   } catch {

@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { RosterImport } from "@/components/admin/roster-import";
 import { loadStaffContext } from "@/lib/supabase/staff-context";
 import { preferredRole } from "@/lib/staff";
-import { loadEmployeeIdPattern } from "@/lib/supabase/admin-data";
+import { loadMemberIdRule } from "@/lib/supabase/admin-data";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Import members" };
@@ -19,7 +19,7 @@ export default async function ManageImportPage() {
   // the navigation entry; this is what stops them reaching the screen by URL.
   if (!role.permissions.can_import_members) redirect("/admin");
 
-  const employeeIdPattern = await loadEmployeeIdPattern();
+  const { pattern: employeeIdPattern } = await loadMemberIdRule(role.cooperativeId);
 
   return (
     <div className="mx-auto w-full max-w-[860px] px-5 py-8 md:px-8 md:py-10">

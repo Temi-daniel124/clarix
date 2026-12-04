@@ -11,15 +11,15 @@ export default async function EmployeeIdPage() {
   const context = await loadOnboardingContext();
   if (!context) redirect("/login");
 
-  const { organization } = context;
+  const { memberId } = context;
 
   return (
     <>
       <StepIndicator current="employee-id" />
       <EmployeeIdForm
-        label={organization.employeeIdLabel}
-        pattern={organization.employeeIdPattern}
-        hint={`You will find your ${organization.employeeIdLabel} near the top of your payslip, beside your name.`}
+        label={memberId.label}
+        pattern={memberId.pattern}
+        hint={`You will find your ${memberId.label} near the top of your payslip, beside your name.`}
       />
     </>
   );

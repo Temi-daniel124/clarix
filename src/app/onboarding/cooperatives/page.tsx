@@ -18,7 +18,6 @@ export default async function CooperativesPage() {
     supabase
       .from("cooperatives")
       .select("id, name, description, requirements")
-      .eq("organization_id", context.organization.id)
       .eq("status", "active")
       .order("name"),
     supabase.from("cooperative_memberships").select("cooperative_id").eq("user_id", context.userId),

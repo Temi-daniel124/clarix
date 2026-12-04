@@ -61,6 +61,15 @@ describe("prepareRows", () => {
     expect(rows[0].savingsBalance).toBe(120_000);
   });
 
+  it("accepts any non-empty ID when the cooperative sets no pattern (D034)", () => {
+    const rows = prepareRows([["B-012", "Ngozi Eze", "5000"], ["", "No ID", "0"]], mapping, {
+      employeeIdPattern: null,
+    });
+
+    expect(rows[0].status).toBe("ready");
+    expect(rows[1].status).toBe("invalid");
+  });
+
   it("treats a missing savings figure as zero rather than a problem", () => {
     const rows = prepareRows([["204817", "Adaeze Obi", ""]], mapping, {
       employeeIdPattern: PATTERN,

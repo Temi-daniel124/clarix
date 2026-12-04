@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AddMemberForm } from "@/components/admin/add-member-form";
-import { createClient } from "@/lib/supabase/server";
+import { loadMemberIdRule } from "@/lib/supabase/admin-data";
 import { loadStaffContext } from "@/lib/supabase/staff-context";
 import { preferredRole } from "@/lib/staff";
 
@@ -18,18 +18,13 @@ export default async function AddMemberPage() {
   // granted permission (migration 017), and the database refuses it either way.
   if (!role.permissions.can_import_members) redirect("/admin/members");
 
-  const supabase = await createClient();
-  const { data: organization } = await supabase
-    .from("organizations")
-    .select("employee_id_label, employee_id_pattern")
-    .limit(1)
-    .maybeSingle();
+  const rule = await loadMemberIdRule(role.cooperativeId);
 
   return (
     <div className="mx-auto w-full max-w-[560px] px-5 py-8 md:px-8 md:py-10">
       <AddMemberForm
-        employeeIdLabel={organization?.employee_id_label ?? "Staff ID"}
-        employeeIdPattern={organization?.employee_id_pattern ?? "^[0-9]{6}$"}
+        employeeIdLabel={rule.label}
+        employeeIdPattern={rule.pattern}
       />
     </div>
   );

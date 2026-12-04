@@ -29,6 +29,8 @@ const createSchema = z.object({
   note: z.string().trim().max(400).optional(),
   adminName: z.string().trim().min(2, "Who will run it?").max(120),
   adminEmail: z.string().trim().toLowerCase().email("That does not look like an email address."),
+  // Optional (D034): "" is a cooperative with no institution.
+  institutionId: z.union([z.literal(""), z.string().uuid()]),
 });
 
 async function requirePlatformAdmin() {
@@ -62,6 +64,7 @@ export async function createCooperativeAction(
     note: String(formData.get("note") ?? ""),
     adminName: String(formData.get("adminName") ?? ""),
     adminEmail: String(formData.get("adminEmail") ?? ""),
+    institutionId: String(formData.get("institutionId") ?? ""),
   });
 
   if (!parsed.success) {
@@ -77,13 +80,11 @@ export async function createCooperativeAction(
 
   const supabase = await createClient();
 
-  const { data: organization } = await supabase.from("organizations").select("id").limit(1).maybeSingle();
-  if (!organization) return { error: "No organization is set up to create a cooperative under." };
-
+  // A cooperative belongs to an institution only when the operator picks one (D034).
   const { data: cooperative, error: createError } = await supabase
     .from("cooperatives")
     .insert({
-      organization_id: organization.id,
+      organization_id: parsed.data.institutionId || null,
       name: parsed.data.name,
       status: "inactive",
     })
@@ -127,7 +128,11 @@ export async function createCooperativeAction(
     event_action: "create_cooperative",
     event_target_table: "cooperatives",
     event_target_id: cooperative.id,
-    event_new: { name: cooperative.name, admin_invited: parsed.data.adminEmail },
+    event_new: {
+      name: cooperative.name,
+      admin_invited: parsed.data.adminEmail,
+      institution_id: parsed.data.institutionId || null,
+    },
   });
 
   const result = Array.isArray(invite) ? invite[0] : invite;

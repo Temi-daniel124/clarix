@@ -1,11 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SectionFeedback } from "@/components/clarix/section-feedback";
 import { createCooperativeAction, type PlatformState } from "@/app/platform/actions";
 
@@ -26,8 +27,10 @@ const INITIAL: PlatformState = {};
  * The button does not claim to send an email, because Clarix cannot yet. The line beneath it says
  * what actually happens instead.
  */
-export function CreateCooperativeForm() {
+export function CreateCooperativeForm({ institutions }: { institutions: { id: string; name: string }[] }) {
   const [state, formAction, pending] = useActionState(createCooperativeAction, INITIAL);
+  // Most cooperatives belong to no institution (D034), so "None" is the default.
+  const [institutionId, setInstitutionId] = useState("");
 
   if (state.saved) {
     return (
@@ -73,6 +76,25 @@ export function CreateCooperativeForm() {
             <p className="type-caption text-danger">{state.fieldErrors.name}</p>
           ) : null}
         </div>
+
+        {institutions.length > 0 ? (
+          <div className="flex flex-col gap-2">
+            <span className="type-small text-ink-500">Institution</span>
+            <SegmentedControl
+              label="Institution"
+              segments={[{ value: "", label: "None" }, ...institutions.map((entry) => ({ value: entry.id, label: entry.name }))]}
+              value={institutionId}
+              onChange={setInstitutionId}
+            />
+            <input type="hidden" name="institutionId" value={institutionId} />
+            <p className="type-caption text-text-muted">
+              Only for a cooperative inside a hospital, university or company whose cooperatives
+              share a repayment policy. A market, transport or community cooperative has none.
+            </p>
+          </div>
+        ) : (
+          <input type="hidden" name="institutionId" value="" />
+        )}
 
         <div className="flex flex-col gap-2">
           <Label htmlFor="note">A note for yourself (optional)</Label>

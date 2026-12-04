@@ -28,8 +28,8 @@ export type DiscoveryProfile = {
 };
 
 /**
- * Discovery (blueprint 4.3), every active cooperative at the employee's organization, with
- * whether they already hold a membership there.
+ * Discovery (blueprint 4.3): every active cooperative on Clarix, with or without an institution
+ * (D034), and whether the member already holds a membership there.
  *
  * Everything returned is public-facing by design: a name, a description, joining requirements.
  * No financial data, because none exists for a non-member, and no other member's information
@@ -41,19 +41,10 @@ export async function loadDiscoveryCards(): Promise<DiscoveryCard[] | null> {
   const user = await getRequestUser();
   if (!user) return null;
 
-  const { data: profile } = await supabase
-    .from("users")
-    .select("organization_id")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (!profile) return null;
-
   const [{ data: cooperatives }, { data: memberships }] = await Promise.all([
     supabase
       .from("cooperatives")
       .select("id, name, description, requirements")
-      .eq("organization_id", profile.organization_id)
       .eq("status", "active")
       .order("name"),
     supabase.from("cooperative_memberships").select("cooperative_id, status").eq("user_id", user.id),

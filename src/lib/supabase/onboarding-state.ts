@@ -4,12 +4,12 @@ import type { OnboardingState } from "@/lib/onboarding";
 export type OnboardingContext = {
   userId: string;
   name: string | null;
-  organization: {
-    id: string;
-    name: string;
-    employeeIdLabel: string;
-    employeeIdPattern: string;
-  };
+  /**
+   * The ID the member is asked for. R1 accounts keep their institution's label and pattern; an
+   * account with no institution (every signup since D034) is asked for a "Member ID" in any form.
+   * BUILD-PLAN 3.3 moves this onto each cooperative they join.
+   */
+  memberId: { label: string; pattern: string | null };
   state: OnboardingState;
 };
 
@@ -39,7 +39,7 @@ export async function loadOnboardingContext(): Promise<OnboardingContext | null>
     supabase.from("cooperative_memberships").select("id").eq("user_id", user.id).limit(1),
   ]);
 
-  if (!profile || !profile.organizations) return null;
+  if (!profile) return null;
 
   const organization = Array.isArray(profile.organizations)
     ? profile.organizations[0]
@@ -48,11 +48,9 @@ export async function loadOnboardingContext(): Promise<OnboardingContext | null>
   return {
     userId: user.id,
     name: profile.name,
-    organization: {
-      id: organization.id,
-      name: organization.name,
-      employeeIdLabel: organization.employee_id_label,
-      employeeIdPattern: organization.employee_id_pattern,
+    memberId: {
+      label: organization?.employee_id_label ?? "Member ID",
+      pattern: organization?.employee_id_pattern ?? null,
     },
     state: {
       employeeId: profile.employee_id,

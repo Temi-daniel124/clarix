@@ -132,17 +132,32 @@ export async function loadCooperativeProfile(
   return data ?? null;
 }
 
-/** The organization's staff-ID rule, which the import validates every row against. */
-export async function loadEmployeeIdPattern(): Promise<string> {
+/**
+ * The cooperative's member ID rule (D034): its label and optional pattern, which onboarding, Add
+ * Member and the import all validate against. Until the BUILD-PLAN 3.1 migration is applied the
+ * cooperative has no such columns, so this falls back to its institution's R1 rule.
+ */
+export async function loadMemberIdRule(cooperativeId: string): Promise<{ label: string; pattern: string | null }> {
   const supabase = await createClient();
 
-  const { data } = await supabase
+  const { data, error } = await supabase
+    .from("cooperatives")
+    .select("member_id_label, member_id_pattern")
+    .eq("id", cooperativeId)
+    .maybeSingle();
+
+  if (!error && data) return { label: data.member_id_label, pattern: data.member_id_pattern };
+
+  const { data: institution } = await supabase
     .from("organizations")
-    .select("employee_id_pattern")
+    .select("employee_id_label, employee_id_pattern")
     .limit(1)
     .maybeSingle();
 
-  return data?.employee_id_pattern ?? "^[0-9]{6}$";
+  return {
+    label: institution?.employee_id_label ?? "Member ID",
+    pattern: institution?.employee_id_pattern ?? null,
+  };
 }
 
 /** One line per public product, for the Discovery preview's Benefits section. */

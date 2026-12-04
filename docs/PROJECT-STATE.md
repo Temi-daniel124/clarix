@@ -87,10 +87,14 @@ code is on `main` yet.
   **2.2 (SEO and app files) is built and in review**, stacked on 2.1: `robots.txt`, `sitemap.xml`,
   the manifest's PNG icons and shortcuts, the 1200×630 Open Graph card, per-page metadata and
   JSON-LD, all from `NEXT_PUBLIC_SITE_URL`; nothing outside Production is indexed. No migration.
+  **3.1 (schema: institution optional, member ID per cooperative) is built and in review**, stacked
+  on 2.2: migrations `20261204090000` and `20261204090100` (apply at merge, in that order, after the
+  0.x ones), pgTAP suite 018, D052. FMC's limits are unchanged by construction; after merge, the
+  snapshot query in the PR confirms it on the demo data.
   **Open chain, merge in order:** #24 (0.1) → #25 (0.2) → #26 (0.3) → #27 (0.4) → #28 (0.5) → #29 (0.6)
-  → #30 (1.1) → #31 (1.2) → #32 (1.3) → #33 (1.4) → #34 (1.4a) → #35 (1.4b) → #36 (1.4c) → #37 (1.4d) → #38 (1.4e) → #39 (1.5) → #40 (2.1) → #41 (2.2).
-  **Next step: BUILD-PLAN 3.1**
-  (schema: institution optional, member ID per cooperative).
+  → #30 (1.1) → #31 (1.2) → #32 (1.3) → #33 (1.4) → #34 (1.4a) → #35 (1.4b) → #36 (1.4c) → #37 (1.4d) → #38 (1.4e) → #39 (1.5) → #40 (2.1) → #41 (2.2) → #42 (3.1).
+  **Next step: BUILD-PLAN 3.2**
+  (copy sweep).
 - **D038, Figtree's tabular figures: pass** (checked 23 Nov 2026, BUILD-PLAN 1.1). Money figures use
   Figtree; the Inter fallback is not needed and Inter is no longer loaded.
   - Chrome (desktop) and Android Chrome (Pixel 7 emulation): with `tabular-nums` all ten digits
