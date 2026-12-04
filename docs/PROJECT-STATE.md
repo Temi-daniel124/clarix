@@ -5,7 +5,7 @@ waiting on the owner. Keep it short. Update it at the end of every session that 
 `BUILD-PLAN.md` step. History lives in git and in `docs/archive/PROJECT-STATE-2026-09.md` (the full
 R1 build log, 1,375 lines, last updated 13 September 2026).
 
-**Last updated:** 23 November 2026. **Phase 0 is built** (0.1 to 0.6), in six stacked PRs waiting
+**Last updated:** 4 December 2026. **Phase 0 is built** (0.1 to 0.6), in six stacked PRs waiting
 on the owner. The R2 governing docs (the 14 ranked in `AGENT.md`), the build
 plan and every role and screen blueprint are merged to `main` (PR #23, approved by the owner). No R2
 code is on `main` yet.
@@ -84,10 +84,13 @@ code is on `main` yet.
   **2.1 (logo variation set) is built and in review**, stacked on 1.5: SVG masters, PNG, favicon and
   app icon exports, one `Logo` component in place of `Wordmark`, initials avatars on `emerald-100`,
   and `/dev/brand` for the owner to approve the set. No migration.
+  **2.2 (SEO and app files) is built and in review**, stacked on 2.1: `robots.txt`, `sitemap.xml`,
+  the manifest's PNG icons and shortcuts, the 1200×630 Open Graph card, per-page metadata and
+  JSON-LD, all from `NEXT_PUBLIC_SITE_URL`; nothing outside Production is indexed. No migration.
   **Open chain, merge in order:** #24 (0.1) → #25 (0.2) → #26 (0.3) → #27 (0.4) → #28 (0.5) → #29 (0.6)
-  → #30 (1.1) → #31 (1.2) → #32 (1.3) → #33 (1.4) → #34 (1.4a) → #35 (1.4b) → #36 (1.4c) → #37 (1.4d) → #38 (1.4e) → #39 (1.5) → #40 (2.1).
-  **Next step: BUILD-PLAN 2.2**
-  (SEO and app files).
+  → #30 (1.1) → #31 (1.2) → #32 (1.3) → #33 (1.4) → #34 (1.4a) → #35 (1.4b) → #36 (1.4c) → #37 (1.4d) → #38 (1.4e) → #39 (1.5) → #40 (2.1) → #41 (2.2).
+  **Next step: BUILD-PLAN 3.1**
+  (schema: institution optional, member ID per cooperative).
 - **D038, Figtree's tabular figures: pass** (checked 23 Nov 2026, BUILD-PLAN 1.1). Money figures use
   Figtree; the Inter fallback is not needed and Inter is no longer loaded.
   - Chrome (desktop) and Android Chrome (Pixel 7 emulation): with `tabular-nums` all ten digits

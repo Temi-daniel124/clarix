@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { CloudOff } from "lucide-react";
 import { Logo } from "@/components/clarix/logo";
+import { PRIVATE_ROBOTS } from "@/lib/site";
 
 export const metadata: Metadata = {
+  robots: PRIVATE_ROBOTS,
   title: "No connection",
   description: "Clarix needs a connection to show you current figures.",
 };

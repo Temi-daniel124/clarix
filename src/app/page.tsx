@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Building2, Landmark, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import {
 import { Logo } from "@/components/clarix/logo";
 import { LandingHero } from "@/components/landing/landing-hero";
 import { LandingNav } from "@/components/landing/landing-nav";
+import { siteUrl } from "@/lib/site";
 
 /**
  * Landing Page (employee blueprint 1.1).
@@ -22,6 +24,51 @@ import { LandingNav } from "@/components/landing/landing-nav";
  * testimonial (no real consented quotes exist yet), any "trusted by" logo row, any stock
  * photography, any gradient headline treatment.
  */
+
+const TITLE = "Clarix · Cooperative finance, clearly";
+const DESCRIPTION =
+  "Clarix shows cooperatives and their members what a member can truly afford across every " +
+  "cooperative they belong to, before a loan is approved, without any cooperative seeing another's records.";
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/", type: "website", siteName: "Clarix" },
+};
+
+/** Structured data for search engines (D047): who publishes Clarix, and what it is. */
+function StructuredData() {
+  const url = siteUrl();
+  const data = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "Clarix",
+      url,
+      logo: `${url}/icons/icon-512.png`,
+      areaServed: "NG",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "Clarix",
+      url,
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Web, Android, iOS",
+      description: DESCRIPTION,
+      publisher: { "@type": "Organization", name: "Clarix", url },
+    },
+  ];
+
+  return (
+    <script
+      type="application/ld+json"
+      // JSON.stringify output with "<" escaped, so no string in it can close the script tag.
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+    />
+  );
+}
 
 const SECTIONS = [
   {
@@ -72,6 +119,7 @@ const FAQ = [
 export default function LandingPage() {
   return (
     <main className="flex flex-1 flex-col">
+      <StructuredData />
       <LandingNav />
       <LandingHero />
 

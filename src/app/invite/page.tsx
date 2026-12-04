@@ -7,9 +7,10 @@ import { createClient } from "@/lib/supabase/server";
 import { loadStaffContext } from "@/lib/supabase/staff-context";
 import { pendingInvites, preferredRole } from "@/lib/staff";
 import { AcceptInvite } from "./accept-invite";
+import { PRIVATE_ROBOTS } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Accept your invitation" };
+export const metadata: Metadata = { title: "Accept your invitation", robots: PRIVATE_ROBOTS };
 
 /**
  * Accept Invite, cooperative admin blueprint 1.1.

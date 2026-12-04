@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MailCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PRIVATE_ROBOTS } from "@/lib/site";
 
 export const metadata: Metadata = {
+  robots: PRIVATE_ROBOTS,
   title: "Confirm your email",
   description: "Confirm your email address to finish creating your Clarix account.",
 };

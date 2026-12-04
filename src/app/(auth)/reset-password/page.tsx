@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ResetRequestForm } from "./reset-request-form";
+import { PRIVATE_ROBOTS } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Forgot your password" };
+export const metadata: Metadata = { title: "Forgot your password", robots: PRIVATE_ROBOTS };
 
 /**
  * Forgot password, first half. Shares the two-panel auth shell with sign-in and sign-up, because

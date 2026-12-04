@@ -6,18 +6,25 @@ import { ServiceWorkerRegistrar } from "@/components/pwa/service-worker-registra
 import { RailScript } from "@/components/app-shell/rail-script";
 import { PREVIEW_STRIP_OFFSET, PreviewStrip } from "@/components/clarix/preview-strip";
 import { sharesLiveDataOutsideProduction } from "@/lib/environment";
+import { PRIVATE_ROBOTS, isIndexable, siteUrl } from "@/lib/site";
 
 
 export const metadata: Metadata = {
+  // D047: every absolute URL (canonical, Open Graph) starts from the site URL.
+  metadataBase: new URL(siteUrl()),
   title: {
-    default: "Clarix, cross-cooperative deduction coordination",
+    default: "Clarix · Cooperative finance, clearly",
     template: "%s · Clarix",
   },
   description:
-    "Clarix shows a cooperative whether a member's combined deductions across every cooperative " +
-    "they belong to still fit inside the agreed one-third salary cap, before a loan is approved.",
+    "Clarix shows cooperatives and their members what a member can truly afford across every " +
+    "cooperative they belong to, before a loan is approved, without any cooperative seeing another's records.",
   applicationName: "Clarix",
   manifest: "/manifest.webmanifest",
+  // Only Production is indexed; every signed-in area also says noindex in its own layout (D047).
+  robots: isIndexable() ? { index: true, follow: true } : PRIVATE_ROBOTS,
+  openGraph: { type: "website", siteName: "Clarix", locale: "en_NG" },
+  twitter: { card: "summary_large_image" },
   appleWebApp: {
     capable: true,
     title: "Clarix",
