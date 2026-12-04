@@ -6,7 +6,7 @@ import { loadOnboardingContext } from "@/lib/supabase/onboarding-state";
 import { ReviewForm } from "./review-form";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Check your salary" };
+export const metadata: Metadata = { title: "Check your income" };
 
 type ExtractedFields = { gross?: number; net?: number; payPeriod?: string };
 

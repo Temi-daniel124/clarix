@@ -55,9 +55,9 @@ export async function sendSupportMessage({
       body: JSON.stringify({
         from: SUPPORT_FROM,
         to: [SUPPORT_EMAIL],
-        // So a reply goes to the employee rather than into the shared sender.
+        // So a reply goes to the member rather than into the shared sender.
         reply_to: fromEmail ?? undefined,
-        subject: `Clarix support, ${fromName ?? "an employee"}`,
+        subject: `Clarix support, ${fromName ?? "a member"}`,
         text: lines.join("\n"),
       }),
     });

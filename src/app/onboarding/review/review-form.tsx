@@ -58,7 +58,7 @@ export function ReviewForm({
   return (
     <div className="pt-10">
       <h1 className="type-page-title text-text">
-        {nothingExtracted ? "Enter your salary figures" : "Are these details correct?"}
+        {nothingExtracted ? "Enter your income figures" : "Are these details correct?"}
       </h1>
 
       <p className="type-body mt-3 text-text-secondary">
@@ -87,7 +87,7 @@ export function ReviewForm({
 
           <AmountRow
             name="grossSalary"
-            label="Gross salary"
+            label="Gross monthly income"
             value={gross}
             onChange={setGross}
             editing={editing === "grossSalary"}
@@ -98,7 +98,7 @@ export function ReviewForm({
 
           <AmountRow
             name="netSalary"
-            label="Net salary"
+            label="Net monthly income"
             value={net}
             onChange={setNet}
             editing={editing === "netSalary"}

@@ -59,7 +59,7 @@ export function MemberList({
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search by name or staff ID"
+            placeholder="Search by name or member ID"
             aria-label="Search members"
             className="pl-12"
           />
@@ -104,7 +104,7 @@ export function MemberList({
           </p>
           <p className="type-secondary mx-auto mt-2 max-w-[420px] text-text-secondary">
             {members.length !== 0
-              ? "Try part of a name, or the staff ID as it appears on a payslip."
+              ? "Try part of a name, or the member ID as your cooperative records it."
               : canAddMember
                 ? "Import your existing list or add somebody by hand, and they appear here."
                 : "Nobody has been imported into this cooperative yet. Your admin adds members, and they appear here as soon as they do."}
@@ -121,7 +121,7 @@ export function MemberList({
                     Name
                   </th>
                   <th scope="col" className="pb-3 pr-4 type-caption uppercase tracking-[0.08em] text-text-muted">
-                    Staff ID
+                    Member ID
                   </th>
                   <th scope="col" className="pb-3 pr-4 text-right type-caption uppercase tracking-[0.08em] text-text-muted">
                     Savings
@@ -169,7 +169,7 @@ export function MemberList({
                 <MemberName member={member} />
                 <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
                   <div className="flex gap-2">
-                    <dt className="type-caption text-text-muted">Staff ID</dt>
+                    <dt className="type-caption text-text-muted">Member ID</dt>
                     <dd className="type-caption tabular text-text-secondary">
                       {member.employeeId ?? "Not on file"}
                     </dd>

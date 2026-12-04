@@ -309,7 +309,7 @@ function ProductForm({
                 <div className="min-w-0">
                   <p className="type-card-title text-text">Show on Discovery</p>
                   <p className="type-secondary mt-1 text-text-secondary">
-                    Employees browsing cooperatives can see this product exists. Turn it off for a
+                    People browsing cooperatives can see this product exists. Turn it off for a
                     product you run but do not advertise.
                   </p>
                 </div>

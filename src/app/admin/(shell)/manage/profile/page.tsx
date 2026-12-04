@@ -34,7 +34,7 @@ export default async function ManageProfilePage() {
     <div className="mx-auto w-full max-w-[760px] px-5 py-8 md:px-8 md:py-10">
       <h1 className="type-page-title text-text">Public profile</h1>
       <p className="type-body mt-3 max-w-[560px] text-text-secondary">
-        What an employee reads about this cooperative before applying to join.
+        What a member reads about this cooperative before applying to join.
       </p>
 
       <div className="mt-10">

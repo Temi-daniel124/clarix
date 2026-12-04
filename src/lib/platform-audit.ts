@@ -57,10 +57,10 @@ export function describePlatformAction(action: string): string {
 /** How a stored field name reads in a table cell. */
 export function fieldLabel(field: string): string {
   const labels: Record<string, string> = {
-    deduction_basis: "Deduction basis",
-    deduction_max_percentage: "Maximum deduction",
-    employee_id_pattern: "Staff ID format",
-    employee_id_label: "Staff ID label",
+    deduction_basis: "Income basis",
+    deduction_max_percentage: "Repayment limit",
+    employee_id_pattern: "Member ID format",
+    employee_id_label: "Member ID label",
     reservation_expiry_days_default: "Reservation expiry",
     name: "Name",
     status: "Status",

@@ -37,8 +37,8 @@ export const NOTIFICATION_CATEGORIES: Record<NotificationCategory, CategoryDescr
     icon: Package,
   },
   salary_reverification: {
-    label: "Salary re-checks",
-    description: "When your confirmed salary needs a fresh payslip to stay current.",
+    label: "Income re-checks",
+    description: "When your confirmed income needs fresh proof to stay current.",
     icon: FileText,
   },
   /**

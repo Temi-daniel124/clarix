@@ -137,7 +137,7 @@ export function LoanReview({
           />
         ) : (
           <p className="type-body text-text-secondary">
-            This member has not confirmed a salary on Clarix, so there is no limit to measure the
+            This member has not confirmed an income on Clarix, so there is no limit to measure the
             request against. Whatever you decide here is outside what Clarix can check.
           </p>
         )}

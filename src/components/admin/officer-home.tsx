@@ -69,7 +69,7 @@ export function OfficerHome({
         <Input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Find a member by name or staff ID"
+          placeholder="Find a member by name or member ID"
           aria-label="Find a member"
           className="h-14 pl-12 type-body"
         />
@@ -195,7 +195,7 @@ function MemberResult({ member }: { member: MemberRow }) {
           {member.name ?? member.employeeId ?? "Unnamed member"}
         </span>
         <span className="mt-1 block type-caption text-text-muted">
-          {member.employeeId ? `Staff ID ${member.employeeId}` : "No staff ID on file"}
+          {member.employeeId ? `Member ID ${member.employeeId}` : "No member ID on file"}
           {member.status === "not_on_clarix" ? " · not on Clarix yet" : ""}
         </span>
       </span>

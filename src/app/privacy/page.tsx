@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
   title: "Privacy notice",
   description:
-    "How Clarix collects, uses and protects salary information, staff ID numbers and payslip documents under the Nigeria Data Protection Act 2023.",
+    "What Clarix collects about cooperative members, why, who can see it, and your rights under the Nigeria Data Protection Act 2023.",
 };
 
 /**
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
  * The lawful basis is consent, given at sign-up, which is what the checkbox on that screen records.
  */
 
-const UPDATED = "13 September 2026";
+const UPDATED = "4 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -49,9 +49,9 @@ export default function PrivacyPage() {
 
         <Section title="Who is responsible for your data">
           <p>
-            Clarix is operated for the staff cooperatives of Federal Medical Centre, Abeokuta. The
-            operator of the Clarix platform is the data controller for the account information
-            described below. Each cooperative you join is a separate controller of the membership,
+            Clarix is a service any Nigerian cooperative can use to keep its books and to check a
+            loan against a member&rsquo;s other cooperatives. The operator of the Clarix platform is
+            the data controller for the account information described below. Each cooperative you join is a separate controller of the membership,
             savings and loan records it holds about you.
           </p>
           <p>
@@ -75,16 +75,18 @@ export default function PrivacyPage() {
               provider, Supabase, and is never visible to Clarix or to any cooperative.
             </li>
             <li>
-              <strong className="text-text">Your staff identification number</strong> (your IPPIS
-              number), which is how a cooperative recognises you as the person on its member list.
+              <strong className="text-text">Your member ID</strong>, the number a cooperative
+              already knows you by (for some, a payroll or staff number), which is how it recognises
+              you as the person on its member list.
             </li>
             <li>
-              <strong className="text-text">Salary information.</strong> Your gross and net monthly
-              pay, taken from a payslip you upload, and the date it was confirmed.
+              <strong className="text-text">Income information.</strong> Your gross and net monthly
+              income, taken from proof of income you upload (today, a payslip), and the date you
+              confirmed it.
             </li>
             <li>
-              <strong className="text-text">Payslip documents</strong> that you upload as evidence
-              of that salary.
+              <strong className="text-text">Proof of income documents</strong> that you upload as
+              evidence of that income.
             </li>
             <li>
               <strong className="text-text">Cooperative records.</strong> Which cooperatives you
@@ -93,9 +95,14 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p>
-            Your salary figures, your staff identification number and your payslip documents are{" "}
+            Your income figures, your member ID and your proof of income documents are{" "}
             <strong className="text-text">sensitive personal data</strong> under the NDPA, and are
             treated as such throughout.
+          </p>
+          <p>
+            Clarix does not collect bank statements, your BVN, or the login details of any bank
+            account, and has no connection to your employer&rsquo;s payroll or to your bank. If
+            that ever changes, this notice will say so before it happens.
           </p>
         </Section>
 
@@ -106,9 +113,9 @@ export default function PrivacyPage() {
             used. You can withdraw that consent at any time by asking us to close your account.
           </p>
           <p>
-            The purpose is a single one. Salary deductions at Federal Medical Centre, Abeokuta are
-            capped at a percentage of pay, and that cap applies to everything you owe across every
-            cooperative at once. No individual cooperative can see what you owe elsewhere, so none
+            The purpose is a single one. Your cooperative, or the institution it belongs to, caps
+            how much of your income may go out in loan repayments each month, and that repayment
+            limit applies to everything you owe across every cooperative at once. No individual cooperative can see what you owe elsewhere, so none
             of them can tell whether a new loan would push you past the limit. Clarix works that
             figure out in one place so a loan is approved against what is actually left.
           </p>
@@ -119,7 +126,7 @@ export default function PrivacyPage() {
           <ul className="flex list-disc flex-col gap-2 pl-5">
             <li>
               <strong className="text-text">Each cooperative sees only its own records.</strong> A
-              cooperative you belong to can see your name, your staff identification number, the
+              cooperative you belong to can see your name, your member ID, the
               savings and loans you hold <em>with them</em>, and the eligibility figure described
               below. It cannot see your records at any other cooperative. This is enforced in the
               database itself rather than by the screens.
@@ -129,15 +136,15 @@ export default function PrivacyPage() {
                 The cross-cooperative check shows a total, never a source.
               </strong>{" "}
               When a cooperative checks whether you can take a loan, Clarix tells them your
-              deduction limit, the total you already owe monthly across all your cooperatives, and
+              repayment limit, the total you already owe monthly across all your cooperatives, and
               what is left. It never tells them which cooperatives those obligations are with, how
               many there are, or anything held at any of them.
             </li>
             <li>
-              <strong className="text-text">Your payslip document.</strong> The file you upload is
+              <strong className="text-text">Your proof of income.</strong> The file you upload is
               stored privately and is normally readable by you alone. There is one exception:
               while you have a loan application waiting for a decision at a cooperative, the people
-              there who decide it can open the payslip your salary figure came from, so they can
+              there who decide it can open the document your income figure came from, so they can
               check that figure against its evidence before lending against it. That access ends
               the moment your application is decided or lapses. Nobody else can open it at any
               time, and nobody can change it.
@@ -146,7 +153,7 @@ export default function PrivacyPage() {
               <strong className="text-text">
                 The platform operator has no standing access to your money.
               </strong>{" "}
-              Whoever runs Clarix cannot see any member&rsquo;s savings, loans or salary by
+              Whoever runs Clarix cannot see any member&rsquo;s savings, loans or income by
               default. If a support case genuinely requires it, they must record a written reason,
               your cooperative&rsquo;s administrator is notified before the access begins, it lasts
               at most 24 hours, it is read-only, and every record opened is written into your
@@ -167,7 +174,7 @@ export default function PrivacyPage() {
           <ul className="flex list-disc flex-col gap-2 pl-5">
             <li>
               <strong className="text-text">Supabase</strong> hosts the database, the
-              authentication system and the private storage your payslip is kept in. Data is stored
+              authentication system and the private storage your proof of income is kept in. Data is stored
               in the European Union (Ireland).
             </li>
             <li>
@@ -176,8 +183,8 @@ export default function PrivacyPage() {
             <li>
               <strong className="text-text">Resend</strong> delivers email, such as a sign-in
               confirmation or a password reset link. Messages you send from the Help screen carry
-              your name and email address and nothing else; your staff identification number,
-              salary and documents are never included.
+              your name and email address and nothing else; your member ID, income and documents
+              are never included.
             </li>
           </ul>
           <p>
@@ -195,7 +202,7 @@ export default function PrivacyPage() {
           <p>
             We keep your account, membership, savings and loan records for as long as your account
             exists, because they are the record of money you and your cooperative both rely on.
-            Your payslip document is kept while your confirmed salary is based on it, so a
+            Your proof of income is kept while your confirmed income is based on it, so a
             cooperative can check a decision against its evidence.
           </p>
           <p>
@@ -223,7 +230,7 @@ export default function PrivacyPage() {
           </ul>
           <p>
             Much of this you can do yourself: your name and contact details are editable on your
-            Profile screen, and your savings, loans and deductions are visible to you there in
+            Profile screen, and your savings, loans and repayments are visible to you there in
             full. For anything else, write to{" "}
             <Link
               href={`mailto:${SUPPORT_EMAIL}`}
@@ -238,7 +245,7 @@ export default function PrivacyPage() {
         <Section title="How we protect it">
           <p>
             Access rules are enforced in the database rather than by the screens, which means a
-            boundary cannot be stepped around by guessing at a web address. Payslips are held in
+            boundary cannot be stepped around by guessing at a web address. Documents are held in
             private storage that is readable only through those same rules. Connections are
             encrypted. Cooperative staff actions that touch a member&rsquo;s money are recorded in
             an audit log that nobody, including the cooperative&rsquo;s own administrator, can edit

@@ -57,7 +57,7 @@ export const PERMISSIONS: PermissionSpec[] = [
     key: "can_approve_loans",
     label: "Approve or reject loan applications",
     description:
-      "Decide applications: the cooperative's money, committed against a member's salary.",
+      "Decide applications: the cooperative's money, counted against a member's repayment limit.",
     enforcedBy: "decide_loan_application",
     plain: "Approve or reject loan applications",
     phrase: "decide loan applications",

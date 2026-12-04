@@ -34,8 +34,8 @@ export default function VerifyPage() {
 
       <p className="type-body mt-3 text-text-secondary">
         We have sent you a confirmation link. Open it on this device and Clarix will pick up
-        where you left off. Your staff ID, then your payslip, then the cooperatives you belong
-        to.
+        where you left off. Your member ID, then your proof of income, then the cooperatives you
+        belong to.
       </p>
 
       <p className="type-secondary mt-6 text-text-muted">

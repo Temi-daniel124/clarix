@@ -67,13 +67,13 @@ export function PlatformDashboard({
     },
     {
       key: "employees",
-      label: "Employees",
+      label: "Members",
       icon: (props) => <Users {...props} />,
       value: overview.employeeHeadcount,
       format: "count",
       accent: "var(--clarix-brand-primary)",
       detail:
-        "Everyone across FMC Abeokuta with a Clarix account and a staff ID on file. A count, and only ever a count. This screen holds no list of people.",
+        "Everyone with a Clarix account and a member ID on file. A count, and only ever a count. This screen holds no list of people.",
     },
     {
       key: "invites",

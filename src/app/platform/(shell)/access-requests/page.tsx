@@ -26,7 +26,7 @@ export default async function AccessRequestsPage() {
     <div className="mx-auto w-full max-w-[860px] px-5 py-8 md:px-8 md:py-10">
       <h1 className="type-page-title text-text">Access requests</h1>
       <p className="type-body mt-3 max-w-[600px] text-text-secondary">
-        This account cannot see any member&rsquo;s savings, loans or salary. When a support case
+        This account cannot see any member&rsquo;s savings, loans or income. When a support case
         genuinely needs it, this is the only way in: a written reason, the cooperative told before
         it starts, a day at most, read-only, and every record opened written into that
         cooperative&rsquo;s own audit log.

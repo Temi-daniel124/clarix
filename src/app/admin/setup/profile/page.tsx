@@ -36,7 +36,7 @@ export default async function SetupProfilePage() {
 
       <h1 className="type-page-title mt-8 text-text">The front door of your cooperative</h1>
       <p className="type-body mt-3 max-w-[560px] text-text-secondary">
-        This is what an employee reads when they find you on Discovery and decide whether to
+        This is what a member reads when they find you on Discovery and decide whether to
         apply. Two short paragraphs do more work here than a page of policy.
       </p>
 

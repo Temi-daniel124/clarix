@@ -13,8 +13,8 @@
 
 export const ONBOARDING_STEPS = [
   { slug: "account", label: "Account created", href: null },
-  { slug: "employee-id", label: "Staff ID", href: "/onboarding/employee-id" },
-  { slug: "payslip", label: "Payslip", href: "/onboarding/payslip" },
+  { slug: "employee-id", label: "Member ID", href: "/onboarding/employee-id" },
+  { slug: "payslip", label: "Proof of income", href: "/onboarding/payslip" },
   { slug: "review", label: "Review", href: "/onboarding/review" },
   { slug: "cooperatives", label: "Join a cooperative", href: "/onboarding/cooperatives" },
 ] as const;

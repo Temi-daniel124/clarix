@@ -32,16 +32,16 @@ export function LandingHero() {
               className="enter-title type-display text-white"
               style={{ animationDelay: "120ms" }}
             >
-              One employee. Several cooperatives. One salary.
+              Every cooperative you belong to. One clear picture.
             </h1>
 
             <p
               className="enter-rise mx-auto mt-6 max-w-[620px] type-body text-white/65"
               style={{ animationDelay: "260ms" }}
             >
-              Cooperatives at Federal Medical Centre, Abeokuta each approve loans without seeing
-              what a member already owes elsewhere. Clarix coordinates those deductions, so the
-              combined total is checked against the agreed limit before anyone commits.
+              Each cooperative approves loans without seeing what a member already owes elsewhere.
+              Clarix adds those repayments up, so the combined total is checked against the
+              member&rsquo;s repayment limit before anyone commits.
             </p>
           </div>
 
@@ -61,7 +61,7 @@ export function LandingHero() {
               <ArrowRight className="size-4" aria-hidden strokeWidth={2.5} />
             </Button>
             <p className="type-caption text-white/45">
-              Free for FMC Abeokuta staff during the pilot.
+              Free during the pilot.
             </p>
           </div>
         </div>

@@ -360,8 +360,8 @@ export async function loadCooperativeSummary(
     attention.push({
       id: entry.id,
       kind: "roster",
-      title: `Staff ID ${entry.employee_id} was imported without a name`,
-      detail: "They will show as a bare staff ID until somebody fills it in.",
+      title: `Member ID ${entry.employee_id} was imported without a name`,
+      detail: "They will show as a bare member ID until somebody fills it in.",
       href: "/admin/members",
       waitingDays: daysBetween(new Date(entry.imported_at), now),
       urgent: false,

@@ -27,6 +27,21 @@ describe("guessMapping", () => {
     expect(mapping.savingsBalance).toBe(2);
   });
 
+  it("matches the Member ID heading the import template uses, without taking it for the name", () => {
+    const mapping = guessMapping(["Member ID", "Name", "Savings Balance"]);
+
+    expect(mapping.employeeId).toBe(0);
+    expect(mapping.name).toBe(1);
+    expect(mapping.savingsBalance).toBe(2);
+  });
+
+  it("matches a member number heading that only contains the word member", () => {
+    const mapping = guessMapping(["Full Name", "Member No."]);
+
+    expect(mapping.employeeId).toBe(1);
+    expect(mapping.name).toBe(0);
+  });
+
   it("resolves a heading that merely contains a known synonym", () => {
     const mapping = guessMapping(["Staff No (new)", "Member Name", "Total Savings ₦"]);
 
@@ -79,7 +94,7 @@ describe("prepareRows", () => {
     expect(rows[0].savingsBalance).toBe(0);
   });
 
-  it("excludes a row with no staff ID, because it can never be matched to anybody", () => {
+  it("excludes a row with no member ID, because it can never be matched to anybody", () => {
     const rows = prepareRows([["", "Adaeze Obi", "120000"]], mapping, {
       employeeIdPattern: PATTERN,
     });
@@ -87,7 +102,7 @@ describe("prepareRows", () => {
     expect(rows[0].status).toBe("invalid");
   });
 
-  it("rejects a staff ID that does not match the organization's format", () => {
+  it("rejects a member ID that does not match the organization's format", () => {
     const rows = prepareRows([["ABC", "Adaeze Obi", "1000"]], mapping, {
       employeeIdPattern: PATTERN,
     });
@@ -95,7 +110,7 @@ describe("prepareRows", () => {
     expect(rows[0].status).toBe("invalid");
   });
 
-  it("flags the second appearance of a staff ID and names the row it duplicates", () => {
+  it("flags the second appearance of a member ID and names the row it duplicates", () => {
     const rows = prepareRows(
       [
         ["204817", "Adaeze Obi", "1000"],
@@ -114,7 +129,7 @@ describe("prepareRows", () => {
     const rows = prepareRows([["204817", "", "1000"]], mapping, { employeeIdPattern: PATTERN });
 
     expect(rows[0].status).toBe("needs_review");
-    expect(rows[0].issues[0]).toContain("staff ID alone");
+    expect(rows[0].issues[0]).toContain("member ID alone");
   });
 
   it("counts the whole import at a glance", () => {

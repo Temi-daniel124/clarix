@@ -64,27 +64,27 @@ export function KpiCards({
     },
     {
       key: "deductions",
-      label: "Monthly deductions",
+      label: "Monthly repayments",
       icon: (props) => <Landmark {...props} />,
       value: monthlyDeductions,
       accent: "var(--clarix-brand-primary)",
-      detail: "What your cooperatives take from your salary each month in total.",
+      detail: "What you repay to your cooperatives each month in total.",
       // BUILD-PLAN 1.4e: Clarix keeps no deduction history to plot here, so with loans running
       // there is no honest second line and the card shows none. With none, the true line.
       trend:
         activeLoanCount > 0 || monthlyDeductions > 0
           ? undefined
-          : { points: [], emptyLabel: "Nothing deducted yet" },
+          : { points: [], emptyLabel: "Nothing repaid yet" },
     },
     {
       key: "capacity",
-      label: "Available capacity",
+      label: "Available to borrow",
       icon: (props) => <Scale {...props} />,
       value: capacity.available,
       accent: tight ? "var(--clarix-warning)" : "var(--clarix-brand-accent)",
       detail: salaryConfirmed
-        ? `Your agreed limit is ${formatNaira(capacity.cap)} a month. This is what is left of it.`
-        : "Confirm your salary from a payslip and Clarix can work out your limit.",
+        ? `Your repayment limit is ${formatNaira(capacity.cap)} a month. This is what is left of it.`
+        : "Confirm your income and Clarix can work out your repayment limit.",
       expanded:
         salaryConfirmed ? (
           <CapacityMeter

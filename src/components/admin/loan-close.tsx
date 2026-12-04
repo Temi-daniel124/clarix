@@ -169,7 +169,7 @@ export function LoanClose({
             <h3 className="type-section mt-5 text-text">Closed</h3>
             <p className="type-body mt-2 max-w-[520px] text-text-secondary">
               {formatNaira(done.releasedMonthly)} a month is no longer committed against{" "}
-              {memberName}&rsquo;s salary. That capacity is theirs again at every cooperative they
+              {memberName}&rsquo;s repayment limit. That room is theirs again at every cooperative they
               belong to, not only this one.
             </p>
           </>
@@ -203,8 +203,8 @@ export function LoanClose({
             <h3 className="type-section text-text">Is this loan finished?</h3>
             <p className="type-body mt-2 max-w-[560px] text-text-secondary">
               Marking it repaid in full releases {formatNaira(monthlyRepayment)} a month from{" "}
-              {memberName}&rsquo;s deduction limit, everywhere. Until then Clarix keeps counting it,
-              which is what stops two cooperatives lending against the same salary twice.
+              {memberName}&rsquo;s repayment limit, everywhere. Until then Clarix keeps counting it,
+              which is what stops two cooperatives lending against the same income twice.
             </p>
 
             {shortOfLedger ? (

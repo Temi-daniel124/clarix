@@ -25,7 +25,7 @@ export default async function ManageImportPage() {
     <div className="mx-auto w-full max-w-[860px] px-5 py-8 md:px-8 md:py-10">
       <h1 className="type-page-title text-text">Import members</h1>
       <p className="type-body mt-3 max-w-[560px] text-text-secondary">
-        Bring in a new batch, or re-import a corrected sheet. A staff ID already on your roster is updated rather than duplicated.
+        Bring in a new batch, or re-import a corrected sheet. A member ID already on your roster is updated rather than duplicated.
       </p>
 
       <div className="mt-10">
