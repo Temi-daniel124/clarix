@@ -81,17 +81,18 @@ export function KpiCards({
       label: "Available to borrow",
       icon: (props) => <Scale {...props} />,
       value: capacity.available,
+      placeholder: salaryConfirmed ? undefined : "Not assessed yet",
       accent: tight ? "var(--clarix-warning)" : "var(--clarix-brand-accent)",
       detail: salaryConfirmed
         ? `Your repayment limit is ${formatNaira(capacity.cap)} a month. This is what is left of it.`
-        : "Confirm your income and Clarix can work out your repayment limit.",
+        : "Add proof of income on your Profile and Clarix can work out your repayment limit. You can still save and apply for a loan without it; your cooperative reviews the application by hand.",
       expanded:
         salaryConfirmed ? (
           <CapacityMeter
             showHeadline={false}
             cap={capacity.cap}
             committed={capacity.committed}
-            caption="Your monthly deduction limit, and what is still free of it."
+            caption="Your monthly repayment limit, and what is still free of it."
           />
         ) : null,
     },

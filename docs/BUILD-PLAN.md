@@ -289,11 +289,18 @@ Read: D034, `docs/DATA-MODEL.md` → R2 planned schema, `docs/EDGE-CASES.md` E01
   Still to come: the meter's "Available capacity" label (Phase 4 rebuilds it as Available to
   borrow / Room left) and notification text written by SQL functions.
 
-### ☐ 3.3 Onboarding without a salary
+### ☑ 3.3 Onboarding without a salary
 - Onboarding becomes: name and phone → join or find a cooperative → (optional) member ID → (optional)
   proof of income. A member can save and see their cooperatives with no income evidence; their limit
   shows "Not assessed yet" and applying sends a `pending_review` application (D040).
 - **Accept when:** a member with no ID and no payslip reaches home in under 60 seconds on a phone.
+- **Built (in review):** steps are About you (name, phone) → Your cooperatives (join, or skip) →
+  Member ID (one field per joined cooperative, labelled with its own word, through
+  `set_member_number`; required only where the cooperative says so) → Proof of income (optional,
+  "Skip for now"). Home needs only a name; "Available to borrow" reads "Not assessed yet" without
+  confirmed income, and the apply screen says the same and sends a `pending_review` application
+  without a red warning. `/onboarding/employee-id` redirects to `/onboarding/member-id`. Before the
+  3.1 migration applies, the member ID step falls back to the account-wide ID.
 
 ---
 

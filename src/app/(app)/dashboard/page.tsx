@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: "Home" };
 /**
  * Dashboard (blueprint 4.1) (also referenced as 6.1).
  *
- * The screen an employee returns to most often: one honest snapshot of where they stand across
+ * The screen a member returns to most often: one honest snapshot of where they stand across
  * every cooperative, in the order the blueprint sets out, greeting, KPI row, freshness line,
  * Insights strip, and a quiet prompt to browse Discovery if they have joined fewer cooperatives
  * than exist.
@@ -36,9 +36,9 @@ export default async function DashboardPage() {
   const data = await loadDashboardData();
   if (!data) redirect("/login");
 
-  // An account that has not confirmed a salary cannot be shown a capacity figure at all, so send
-  // it back to finish onboarding rather than rendering a dashboard full of zeroes.
-  if (!data.salaryConfirmed) redirect("/onboarding");
+  // Home needs only a name (BUILD-PLAN 3.3). Without confirmed income the limit reads "Not
+  // assessed yet" rather than sending the member back to onboarding.
+  if (!data.firstName) redirect("/onboarding");
 
   return (
     <div className="mx-auto w-full max-w-[1100px] px-5 py-8 md:px-8 md:py-10">
@@ -95,8 +95,8 @@ export default async function DashboardPage() {
         <section className="mt-10 rounded-feature border border-border bg-surface p-8">
           <h2 className="type-section text-text">You have not joined a cooperative yet</h2>
           <p className="type-body mt-2 max-w-[520px] text-text-secondary">
-            Clarix works out your combined deductions across the cooperatives you belong to, so
-            there is nothing to add up until you join at least one.
+            Clarix adds up your savings and repayments across the cooperatives you belong to, so
+            there is nothing to show until you join at least one.
           </p>
           <Button className="mt-6" render={<Link href="/cooperatives/discover" />}>
             Browse cooperatives

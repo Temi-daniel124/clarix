@@ -4,18 +4,29 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { matchesEmployeeIdPattern } from "@/lib/onboarding";
+import { loadOnboardingContext } from "@/lib/supabase/onboarding-state";
 
 export type StepState = { error?: string; fieldErrors?: Record<string, string> };
 
+const detailsSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Enter your full name.")
+    .max(120, "That name is longer than Clarix can store."),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^\+?[0-9][0-9\s-]{6,18}[0-9]$/, "Enter a phone number, such as 0803 123 4567."),
+});
+
 /**
- * Step 2.2, record the employee's staff ID.
+ * Onboarding step 1 (BUILD-PLAN 3.3): the member's name and phone number.
  *
- * Validated against `organizations.employee_id_pattern` rather than a hard-coded six digits, so
- * the rule lives with the organization that sets it. The uniqueness constraint is
- * UNIQUE(organization_id, employee_id) in the database, so a duplicate surfaces as a constraint
- * violation rather than a check-then-write race between two people registering the same ID.
+ * The name is what each cooperative sees on its member list and what home greets them by; the
+ * phone is how a cooperative reaches them. Nothing here touches income or a member ID.
  */
-export async function saveEmployeeIdAction(
+export async function saveDetailsAction(
   _previous: StepState,
   formData: FormData,
 ): Promise<StepState> {
@@ -26,41 +37,104 @@ export async function saveEmployeeIdAction(
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const raw = String(formData.get("employeeId") ?? "").trim();
+  const parsed = detailsSchema.safeParse({
+    name: String(formData.get("name") ?? ""),
+    phone: String(formData.get("phone") ?? ""),
+  });
 
-  const { data: profile } = await supabase
-    .from("users")
-    .select("organization_id, organizations(employee_id_label, employee_id_pattern)")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  const organization = Array.isArray(profile?.organizations)
-    ? profile?.organizations[0]
-    : profile?.organizations;
-
-  // An account with no institution (D034) is asked for a "Member ID" in any form.
-  const label = organization?.employee_id_label ?? "Member ID";
-  const pattern = organization?.employee_id_pattern ?? null;
-
-  if (!matchesEmployeeIdPattern(raw, pattern)) {
-    return {
-      fieldErrors: {
-        employeeId: `That does not look like a valid ${label}.`,
-      },
-    };
+  if (!parsed.success) {
+    const fieldErrors: Record<string, string> = {};
+    for (const issue of parsed.error.issues) {
+      const key = String(issue.path[0] ?? "");
+      if (key) fieldErrors[key] ??= issue.message;
+    }
+    return { fieldErrors };
   }
 
-  const { error } = await supabase.from("users").update({ employee_id: raw }).eq("id", user.id);
+  const { error } = await supabase
+    .from("users")
+    .update({ name: parsed.data.name, phone: parsed.data.phone })
+    .eq("id", user.id);
 
-  if (error) {
-    // 23505 is unique_violation: the ID is already attached to another account in this
-    // organization. Say so plainly, and point at the likely explanation.
+  if (error) return { error: "We could not save that just now. Please try again." };
+
+  redirect("/onboarding/cooperatives");
+}
+
+/**
+ * Onboarding step 3: the member ID each joined cooperative knows them by (D034).
+ *
+ * One field per membership, named `memberId:<membership id>`. Each goes through
+ * `set_member_number`, which checks the cooperative's pattern and uniqueness in the database
+ * and links any roster entry waiting under that number. A blank field is skipped unless that
+ * cooperative requires an ID.
+ *
+ * Before migration 20261204090000 is applied the function does not exist yet; the R1 path,
+ * one account-wide ID on `users.employee_id`, stands in so a Preview still works.
+ */
+export async function saveMemberIdsAction(
+  _previous: StepState,
+  formData: FormData,
+): Promise<StepState> {
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+
+  const context = await loadOnboardingContext();
+  if (!context) redirect("/login");
+
+  const fieldErrors: Record<string, string> = {};
+  const toSave: { membershipId: string; value: string }[] = [];
+
+  for (const need of context.memberIds) {
+    const value = String(formData.get(`memberId:${need.membershipId}`) ?? "").trim();
+    const field = `memberId:${need.membershipId}`;
+
+    if (!value) {
+      if (need.required && !need.current) {
+        fieldErrors[field] = `${need.cooperativeName} needs your ${need.label} before it can find you.`;
+      }
+      continue;
+    }
+    if (!matchesEmployeeIdPattern(value, need.pattern)) {
+      fieldErrors[field] = `That does not look like a ${need.label} ${need.cooperativeName} uses.`;
+      continue;
+    }
+    if (value !== need.current) toSave.push({ membershipId: need.membershipId, value });
+  }
+
+  if (Object.keys(fieldErrors).length > 0) return { fieldErrors };
+
+  for (const { membershipId, value } of toSave) {
+    const { error } = await supabase.rpc("set_member_number", {
+      target_membership_id: membershipId,
+      new_member_number: value,
+    });
+
+    if (!error) continue;
+
+    // PGRST202: the function is not in the schema yet (migration not applied).
+    if (error.code === "PGRST202" || error.code === "42883") {
+      const fallback = await supabase
+        .from("users")
+        .update({ employee_id: value })
+        .eq("id", user.id);
+      if (!fallback.error) break;
+      if (fallback.error.code === "23505") {
+        return { fieldErrors: { [`memberId:${membershipId}`]: TAKEN } };
+      }
+      return { error: "We could not save that just now. Please try again." };
+    }
+
     if (error.code === "23505") {
+      return { fieldErrors: { [`memberId:${membershipId}`]: TAKEN } };
+    }
+    if (error.code === "23514") {
       return {
-        fieldErrors: {
-          employeeId:
-            "This ID is already linked to an account, try signing in instead, or check the number on your payslip.",
-        },
+        fieldErrors: { [`memberId:${membershipId}`]: "That does not match the format this cooperative uses." },
       };
     }
     return { error: "We could not save that just now. Please try again." };
@@ -68,6 +142,9 @@ export async function saveEmployeeIdAction(
 
   redirect("/onboarding/payslip");
 }
+
+const TAKEN =
+  "This number is already linked to another account at this cooperative. Check it, or sign in to that account instead.";
 
 const salarySchema = z.object({
   grossSalary: z.coerce
@@ -85,12 +162,12 @@ const salarySchema = z.object({
 /**
  * Where to go once the figures are saved. An allowlist rather than a free-form redirect: this
  * value arrives in a form field, and anything reaching `redirect()` from a form field is an
- * open-redirect waiting to happen. Onboarding continues to the cooperative step; the Profile
+ * open-redirect waiting to happen. Onboarding ends at home; the Profile
  * re-upload (blueprint 6.2) returns to Profile, which is the only difference between the two
  * journeys through this screen.
  */
 const CONFIRM_DESTINATIONS = {
-  onboarding: "/onboarding/cooperatives",
+  onboarding: "/dashboard",
   profile: "/profile",
 } as const;
 
@@ -103,7 +180,7 @@ function resolveDestination(raw: string): string {
 }
 
 /**
- * Step 2.4, confirm or correct the salary figures, then save them against the account.
+ * Proof of income: confirm or correct the income figures, then save them against the account.
  *
  * This is the human checkpoint DECISIONS.md D006 requires: nothing reaches `users.salary_gross`
  * without someone reading it on screen first. `salary_source_doc_id` records which payslip the

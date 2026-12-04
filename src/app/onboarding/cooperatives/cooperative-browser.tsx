@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { Building2, Check, ChevronRight, Clock, Search } from "lucide-react";
+import { ArrowRight, Building2, ChevronRight, Clock, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -29,7 +29,7 @@ export type BrowsableCooperative = {
  * paths which could drift apart, so now every row links into the real profile and carries
  * `?from=onboarding` so that screen knows to offer a way back here rather than into the app.
  *
- * "Skip for now" stays honest and prominent: an employee can finish onboarding without joining
+ * "Skip for now" stays honest and prominent: a member can finish onboarding without joining
  * anything and land on a dashboard that invites them to, rather than being held at a gate.
  */
 export function CooperativeBrowser({ cooperatives }: { cooperatives: BrowsableCooperative[] }) {
@@ -52,10 +52,10 @@ export function CooperativeBrowser({ cooperatives }: { cooperatives: BrowsableCo
 
   return (
     <div className="pt-10">
-      <h1 className="type-page-title text-text">Join a cooperative</h1>
+      <h1 className="type-page-title text-text">Your cooperatives</h1>
       <p className="type-body mt-3 text-text-secondary">
-        Open any cooperative to see what it offers and what it asks of members. Each one reviews
-        applications itself. Clarix does not decide who becomes a member.
+        Find each cooperative you already belong to, or one you would like to join, and ask to
+        join. Each one confirms its own members. Clarix does not decide who becomes a member.
       </p>
 
       {hasAny ? (
@@ -165,15 +165,12 @@ export function CooperativeBrowser({ cooperatives }: { cooperatives: BrowsableCo
       )}
 
       <div className={cn("mt-10 flex items-center gap-4", hasAny ? "" : "justify-center")}>
-        <Button onClick={() => router.push("/dashboard")} className="flex-1 sm:flex-none">
-          {appliedCount > 0 ? (
-            <>
-              <Check className="size-4" aria-hidden strokeWidth={2.5} />
-              Done
-            </>
-          ) : (
-            "Continue to my dashboard"
-          )}
+        <Button
+          onClick={() => router.push(appliedCount > 0 ? "/onboarding/member-id" : "/onboarding/payslip")}
+          className="flex-1 sm:flex-none"
+        >
+          Continue
+          <ArrowRight className="size-4" aria-hidden strokeWidth={2.5} />
         </Button>
 
         {hasAny && appliedCount === 0 ? (

@@ -85,8 +85,14 @@ export function ApplicationForm({
   // savings one by asking for more than the balance supports, the capacity one by shortening the
   // tenure until the monthly repayment outruns what is left.
   const available = Math.max(cap - committed, 0);
+  // No confirmed income, so no limit to measure against (BUILD-PLAN 3.3). The application is still
+  // stored, as pending_review, for the cooperative to judge by hand (D040).
+  const notAssessed = cap <= 0;
+  // With no limit there is nothing to bound by, so the slider runs to the product-wide ceiling.
   const boundFor = (row: ApplyProduct | null) =>
-    Math.max(50_000, Math.min(5_000_000, Math.floor(available * (row?.maxTenureMonths ?? 12))));
+    notAssessed
+      ? 5_000_000
+      : Math.max(50_000, Math.min(5_000_000, Math.floor(available * (row?.maxTenureMonths ?? 12))));
 
   const [productId, setProductId] = useState<string | null>(ordered[0]?.id ?? null);
   const product = ordered.find((row) => row.id === productId) ?? null;
@@ -124,10 +130,11 @@ export function ApplicationForm({
     requiredSavings === null ? null : Math.max(requiredSavings - target.savingsBalance, 0);
   const meetsSavings = savingsShortfall === null ? true : savingsShortfall <= 0;
 
-  const flagged = !preview.eligible || !meetsSavings;
+  // Not assessed is not over the limit: it is reviewed by hand, but nothing about it is a warning.
+  const flagged = (!notAssessed && !preview.eligible) || !meetsSavings;
 
   if (state.submitted) {
-    return <SubmittedPanel result={state.submitted} target={target} />;
+    return <SubmittedPanel result={state.submitted} target={target} notAssessed={notAssessed} />;
   }
 
   return (
@@ -267,26 +274,44 @@ export function ApplicationForm({
           </div>
         </section>
 
-        {/* The live comparison against the employer's cap. */}
+        {/* The live comparison against the member's repayment limit. */}
         <section
           className="mt-10 rounded-feature border border-border bg-surface p-5 md:p-6"
           aria-live="polite"
         >
-          <CapacityMeter
-            cap={cap}
-            committed={committed}
-            proposed={monthly}
-            showVerdict
-            caption={
-              preview.eligible
-                ? `If this is approved, ${formatNaira(preview.headroom)} of your monthly limit would still be free.`
-                : `This request is ${formatNaira(preview.shortfall)} a month beyond what is left of your limit.`
-            }
-          />
+          {notAssessed ? (
+            <div>
+              <p className="type-caption uppercase tracking-[0.08em] text-text-muted">
+                Repayment limit
+              </p>
+              <p className="type-card-title mt-2 text-text">Not assessed yet</p>
+              <p className="type-secondary mt-2 max-w-[520px] text-text-secondary">
+                Clarix works out your limit from proof of income, and you have not added any. You
+                can still send this: {target.cooperativeName} reviews it by hand, and nothing is
+                held against a limit in the meantime.
+              </p>
+              <Button variant="tertiary" className="mt-3 -ml-3" render={<Link href="/profile/payslip" />}>
+                Add proof of income
+                <ArrowRight className="size-4" aria-hidden strokeWidth={2.5} />
+              </Button>
+            </div>
+          ) : (
+            <CapacityMeter
+              cap={cap}
+              committed={committed}
+              proposed={monthly}
+              showVerdict
+              caption={
+                preview.eligible
+                  ? `If this is approved, ${formatNaira(preview.headroom)} of your monthly limit would still be free.`
+                  : `This request is ${formatNaira(preview.shortfall)} a month beyond what is left of your limit.`
+              }
+            />
+          )}
 
           <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-border pt-5">
             <div>
-              <dt className="type-caption text-text-muted">Requested deduction</dt>
+              <dt className="type-caption text-text-muted">Monthly repayment</dt>
               <dd className="type-card-title tabular mt-1 text-text">{formatNaira(monthly)}</dd>
             </div>
             <div>
@@ -371,11 +396,15 @@ export function ApplicationForm({
           <p className="type-caption mt-3 text-text-secondary">
             You can still send this. {target.cooperativeName} decides whether to approve it, and
             they will see the same figures you are seeing
-            {!preview.eligible && !meetsSavings
-              ? ", both the limit and their savings rule."
-              : !preview.eligible
+            {notAssessed
+              ? meetsSavings
                 ? "."
-                : ", their savings rule included."}
+                : ", their savings rule included."
+              : !preview.eligible && !meetsSavings
+                ? ", both the limit and their savings rule."
+                : !preview.eligible
+                  ? "."
+                  : ", their savings rule included."}
           </p>
         ) : null}
       </form>
@@ -386,9 +415,11 @@ export function ApplicationForm({
 function SubmittedPanel({
   result,
   target,
+  notAssessed,
 }: {
   result: NonNullable<SubmitState["submitted"]>;
   target: ApplyTarget;
+  notAssessed: boolean;
 }) {
   // Two checks, either of which can flag an application without stopping it.
   const savingsShort = result.meetsSavingsRatio === false;
@@ -416,7 +447,7 @@ function SubmittedPanel({
       </span>
 
       <h1 className="type-page-title mt-6 text-text">
-        {clean ? "Application sent" : "Sent, and flagged"}
+        {clean ? "Application sent" : notAssessed && !savingsShort ? "Sent for review" : "Sent, and flagged"}
       </h1>
 
       <p className="type-body mt-3 max-w-[520px] text-text-secondary">
@@ -426,9 +457,12 @@ function SubmittedPanel({
             {target.cooperativeName} reviews this.
           </>
         ) : (
-          // D040's exact words.
+          // D040's exact words, or, with no limit to be above, the plain reason instead.
           <>
-            Sent to {target.cooperativeName}. It is above your limit, so nothing is held for you.
+            Sent to {target.cooperativeName}.{" "}
+            {notAssessed
+              ? "Your limit is not assessed yet, so nothing is held for you."
+              : "It is above your limit, so nothing is held for you."}{" "}
             The cooperative will decide.
           </>
         )}

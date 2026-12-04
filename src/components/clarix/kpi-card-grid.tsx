@@ -52,6 +52,11 @@ export type KpiCard = {
   trend?: { points: TrendPoint[]; emptyLabel: string };
   /** Anything richer than a sentence, in practice, the capacity meter. */
   expanded?: ReactNode;
+  /**
+   * Shown in place of the figure when there is no honest figure to show, such as a limit that has
+   * not been assessed (D035). A ₦0 there would read as "you can borrow nothing".
+   */
+  placeholder?: string;
 };
 
 export function KpiCardGrid({ cards }: { cards: KpiCard[] }) {
@@ -106,14 +111,17 @@ export function KpiCardGrid({ cards }: { cards: KpiCard[] }) {
                 className="@container mt-3"
                 style={
                   {
-                    "--kpi-chars":
-                      card.format === "count"
+                    "--kpi-chars": card.placeholder
+                      ? card.placeholder.length
+                      : card.format === "count"
                         ? String(card.value).length
                         : formatNaira(card.value).length,
                   } as React.CSSProperties
                 }
               >
-                {card.format === "count" ? (
+                {card.placeholder ? (
+                  <span className="type-kpi-fit block text-text-muted">{card.placeholder}</span>
+                ) : card.format === "count" ? (
                   <span className="type-kpi-fit tabular text-text">{card.value}</span>
                 ) : (
                   <RollingNumber value={card.value} className="type-kpi-fit text-text" />

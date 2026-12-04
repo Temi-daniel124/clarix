@@ -37,8 +37,9 @@ export function ReviewForm({
   submitLabel = "Confirm and continue",
 }: {
   documentId: string;
-  employeeIdLabel: string;
-  employeeId: string | null;
+  /** Shown as a row when given. Onboarding leaves it out: member IDs are per cooperative now. */
+  employeeIdLabel?: string;
+  employeeId?: string | null;
   filename: string | null;
   extracted: { gross: number | null; net: number | null; payPeriod: string | null };
   /** Which journey this screen is part of, see CONFIRM_DESTINATIONS in ../actions.ts. */
@@ -83,7 +84,9 @@ export function ReviewForm({
         <input type="hidden" name="destination" value={destination} />
 
         <div className="divide-y divide-border rounded-feature border border-border bg-surface">
-          <StaticRow label={employeeIdLabel} value={employeeId ?? "Not entered"} />
+          {employeeIdLabel && employeeId ? (
+            <StaticRow label={employeeIdLabel} value={employeeId} />
+          ) : null}
 
           <AmountRow
             name="grossSalary"

@@ -47,7 +47,7 @@ export function WelcomeTour() {
 
   const advance = useCallback(() => {
     if (isLast) {
-      router.push("/onboarding/employee-id");
+      router.push("/onboarding/details");
       return;
     }
     setIndex((current) => current + 1);
@@ -117,7 +117,7 @@ export function WelcomeTour() {
             <ArrowRight className="size-4" aria-hidden strokeWidth={2.5} />
           </Button>
 
-          <Button variant="tertiary" onClick={() => router.push("/onboarding/employee-id")}>
+          <Button variant="tertiary" onClick={() => router.push("/onboarding/details")}>
             Skip
           </Button>
         </div>

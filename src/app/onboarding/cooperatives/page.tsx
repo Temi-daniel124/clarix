@@ -6,11 +6,12 @@ import { loadOnboardingContext } from "@/lib/supabase/onboarding-state";
 import { CooperativeBrowser } from "./cooperative-browser";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Join a cooperative" };
+export const metadata: Metadata = { title: "Your cooperatives" };
 
 export default async function CooperativesPage() {
   const context = await loadOnboardingContext();
   if (!context) redirect("/login");
+  if (!context.state.hasName) redirect("/onboarding/details");
 
   const supabase = await createClient();
 

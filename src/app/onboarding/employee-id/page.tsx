@@ -1,26 +1,6 @@
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { StepIndicator } from "@/components/clarix/step-indicator";
-import { loadOnboardingContext } from "@/lib/supabase/onboarding-state";
-import { EmployeeIdForm } from "./employee-id-form";
 
-export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Your member ID" };
-
-export default async function EmployeeIdPage() {
-  const context = await loadOnboardingContext();
-  if (!context) redirect("/login");
-
-  const { memberId } = context;
-
-  return (
-    <>
-      <StepIndicator current="employee-id" />
-      <EmployeeIdForm
-        label={memberId.label}
-        pattern={memberId.pattern}
-        hint={`You will find your ${memberId.label} near the top of your payslip, beside your name.`}
-      />
-    </>
-  );
+/** The R1 address of the member ID step, kept so an old link or bookmark still lands. */
+export default function EmployeeIdRedirect() {
+  redirect("/onboarding/member-id");
 }
