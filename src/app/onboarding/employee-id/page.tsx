@@ -5,7 +5,7 @@ import { loadOnboardingContext } from "@/lib/supabase/onboarding-state";
 import { EmployeeIdForm } from "./employee-id-form";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Your staff ID" };
+export const metadata: Metadata = { title: "Your member ID" };
 
 export default async function EmployeeIdPage() {
   const context = await loadOnboardingContext();

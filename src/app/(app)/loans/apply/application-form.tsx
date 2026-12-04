@@ -438,7 +438,7 @@ function SubmittedPanel({
         <p className="type-body mt-3 max-w-[520px] text-warning">
           It is also {formatNaira(result.savingsShortfall)} short of the{" "}
           {formatNaira(result.savingsRequired ?? 0)} this loan asks you to have saved with them.
-          That is their own rule rather than the salary limit, and it is theirs to waive or not.
+          That is their own rule rather than your repayment limit, and it is theirs to waive or not.
         </p>
       ) : null}
 

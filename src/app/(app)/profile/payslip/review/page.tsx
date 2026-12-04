@@ -7,7 +7,7 @@ import { ReviewForm } from "@/app/onboarding/review/review-form";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Check your salary" };
+export const metadata: Metadata = { title: "Check your income" };
 
 type ExtractedFields = { gross?: number; net?: number; payPeriod?: string };
 
@@ -67,7 +67,7 @@ export default async function ProfilePayslipReviewPage() {
 
       <ReviewForm
         documentId={document.id}
-        employeeIdLabel={organization?.employee_id_label ?? "Staff ID"}
+        employeeIdLabel={organization?.employee_id_label ?? "Member ID"}
         employeeId={profile?.employee_id ?? null}
         filename={document.original_filename}
         extracted={{

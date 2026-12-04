@@ -24,11 +24,11 @@ const NOTES = [
   },
   {
     title: "How access requests work, and why they are time-boxed",
-    body: "This account has no standing sight of any member's savings, loans or salary. When a support case genuinely needs it, the way in is an access request naming the cooperative and the reason, which that cooperative's admin is told about, which expires on its own, and under which every record viewed is logged individually. Outside a live grant there is no path at all from this account to a member's records.",
+    body: "This account has no standing sight of any member's savings, loans or income. When a support case genuinely needs it, the way in is an access request naming the cooperative and the reason, which that cooperative's admin is told about, which expires on its own, and under which every record viewed is logged individually. Outside a live grant there is no path at all from this account to a member's records.",
   },
   {
     title: "How to deactivate a cooperative safely",
-    body: "Deactivating keeps every record the cooperative holds and stops it appearing to employees looking for somewhere to join. It does not cancel loans, delete savings, or remove anybody's membership. The action waits several seconds before committing so it can be undone, and reactivating restores visibility. Nothing about it is destructive, which is why it is not treated as though it were.",
+    body: "Deactivating keeps every record the cooperative holds and stops it appearing to people looking for somewhere to join. It does not cancel loans, delete savings, or remove anybody's membership. The action waits several seconds before committing so it can be undone, and reactivating restores visibility. Nothing about it is destructive, which is why it is not treated as though it were.",
   },
   {
     title: "What this account cannot do, on purpose",

@@ -60,7 +60,7 @@ export function MemberProfileView({
         <div className="min-w-0 flex-1">
           <h1 className="type-page-title text-text">{profile.name ?? "Member"}</h1>
           <p className="type-secondary mt-1 text-text-secondary">
-            {profile.employeeId ? `Staff ID ${profile.employeeId}` : "No staff ID recorded"}
+            {profile.employeeId ? `Member ID ${profile.employeeId}` : "No member ID recorded"}
             {profile.joinedAt ? ` · Joined ${formatDate(profile.joinedAt)}` : ""}
             {profile.status === "pending" ? " · Application not yet approved" : ""}
           </p>
@@ -156,8 +156,8 @@ function Overview({ profile, loanBalance }: { profile: MemberProfile; loanBalanc
           </>
         ) : (
           <p className="type-body mt-3 max-w-[520px] text-text-secondary">
-            This member has not confirmed a salary on Clarix yet, so there is no limit to measure
-            a loan against. They confirm it from a payslip on their own Profile screen; until then
+            This member has not confirmed an income on Clarix yet, so there is no limit to measure
+            a loan against. They confirm it with proof of income on their own Profile screen; until then
             any lending decision here is outside what Clarix can check.
           </p>
         )}

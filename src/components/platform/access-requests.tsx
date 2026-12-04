@@ -152,7 +152,7 @@ export function AccessRequests({
           </span>
           <p className="type-body mt-5 text-text">Nothing has ever been requested</p>
           <p className="type-secondary mx-auto mt-2 max-w-[460px] text-text-secondary">
-            This account has no sight of any member&rsquo;s savings, loans or salary, and will not
+            This account has no sight of any member&rsquo;s savings, loans or income, and will not
             until a request here activates. Everything that has ever been requested stays on this
             list, including what lapsed and what was ended early.
           </p>

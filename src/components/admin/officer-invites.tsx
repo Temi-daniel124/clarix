@@ -134,7 +134,7 @@ export function OfficerInvites({
                 id="officer-email"
                 name="email"
                 type="email"
-                placeholder="name@fmcabeokuta.org.ng"
+                placeholder="name@yourcooperative.ng"
                 aria-invalid={Boolean(state.fieldErrors?.email)}
               />
               {state.fieldErrors?.email ? (

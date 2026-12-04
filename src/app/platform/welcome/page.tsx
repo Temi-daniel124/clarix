@@ -48,12 +48,12 @@ export default async function PlatformWelcomePage() {
 
         <div className="mt-5 flex max-w-[540px] flex-col gap-4">
           <p className="type-body text-text-secondary">
-            This account creates and manages cooperative accounts, sets the deduction policy every
-            cooperative at FMC Abeokuta inherits, and oversees what happens on the platform.
+            This account creates and manages cooperative accounts, sets the repayment policy each
+            institution&rsquo;s cooperatives inherit, and oversees what happens on the platform.
           </p>
 
           <p className="type-body text-text-secondary">
-            It cannot see any member&rsquo;s savings, loans or salary, and that is deliberate
+            It cannot see any member&rsquo;s savings, loans or income, and that is deliberate
             rather than unfinished. Reaching that data takes an explicit access request, naming
             the cooperative and the reason, which the cooperative&rsquo;s own admin is told about,
             which expires on its own, and every screen viewed under it is logged.

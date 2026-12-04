@@ -71,12 +71,12 @@ export async function saveEmployeeIdAction(
 
 const salarySchema = z.object({
   grossSalary: z.coerce
-    .number({ message: "Enter your gross salary." })
-    .positive("Gross salary must be more than zero.")
+    .number({ message: "Enter your gross monthly income." })
+    .positive("Gross income must be more than zero.")
     .max(99_999_999, "That figure looks too large, please check it."),
   netSalary: z.coerce
-    .number({ message: "Enter your net salary." })
-    .positive("Net salary must be more than zero.")
+    .number({ message: "Enter your net monthly income." })
+    .positive("Net income must be more than zero.")
     .max(99_999_999, "That figure looks too large, please check it."),
   payPeriod: z.string().trim().max(64).optional(),
   documentId: z.string().uuid(),
@@ -170,7 +170,7 @@ export async function confirmSalaryAction(
     .eq("id", user.id);
 
   if (error) {
-    return { error: "We could not save your salary figures. Please try again." };
+    return { error: "We could not save your income figures. Please try again." };
   }
 
   redirect(destination);

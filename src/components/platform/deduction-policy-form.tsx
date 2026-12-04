@@ -45,15 +45,15 @@ export function DeductionPolicyForm({ policy }: { policy: DeductionPolicy }) {
 
     if (basis !== policy.deductionBasis) {
       changes.push({
-        field: "Deduction basis",
-        from: policy.deductionBasis === "gross" ? "Gross salary" : "Net salary",
-        to: basis === "gross" ? "Gross salary" : "Net salary",
+        field: "Income basis",
+        from: policy.deductionBasis === "gross" ? "Gross income" : "Net income",
+        to: basis === "gross" ? "Gross income" : "Net income",
       });
     }
 
     if (Number(percentage) !== policy.deductionMaxPercentage) {
       changes.push({
-        field: "Maximum deduction",
+        field: "Repayment limit",
         from: `${policy.deductionMaxPercentage}%`,
         to: `${percentage || "0"}%`,
       });
@@ -65,11 +65,10 @@ export function DeductionPolicyForm({ policy }: { policy: DeductionPolicy }) {
   return (
     <form action={formAction} className="flex flex-col gap-8">
       <fieldset className="flex flex-col gap-3">
-        <legend className="type-card-title text-text">Deduction basis</legend>
+        <legend className="type-card-title text-text">Income basis</legend>
         <p className="type-secondary max-w-[560px] text-text-secondary">
-          Which figure on a payslip the cap is taken from. FMC Abeokuta&rsquo;s agreement is read
-          against gross pay; changing this changes what every member&rsquo;s limit is a percentage
-          of.
+          Which income figure the repayment limit is taken from. Changing this changes what every
+          member&rsquo;s limit is a percentage of.
         </p>
 
         <div className="mt-1 flex flex-col gap-2">
@@ -93,11 +92,11 @@ export function DeductionPolicyForm({ policy }: { policy: DeductionPolicy }) {
               />
               <span>
                 <span className="block type-body text-text">
-                  {option === "gross" ? "Gross salary" : "Net salary"}
+                  {option === "gross" ? "Gross income" : "Net income"}
                 </span>
                 <span className="mt-1 block type-caption text-text-muted">
                   {option === "gross"
-                    ? "Before deductions, what the payslip states as total earnings."
+                    ? "Before tax and other deductions: total earnings."
                     : "After statutory deductions, what actually reaches the account."}
                 </span>
               </span>
@@ -107,7 +106,7 @@ export function DeductionPolicyForm({ policy }: { policy: DeductionPolicy }) {
       </fieldset>
 
       <div className="flex flex-col gap-2">
-        <Label htmlFor="percentage">Maximum deduction percentage</Label>
+        <Label htmlFor="percentage">Repayment limit, as a percentage of income</Label>
         <Input
           id="percentage"
           name="percentage"
@@ -120,8 +119,8 @@ export function DeductionPolicyForm({ policy }: { policy: DeductionPolicy }) {
           className="max-w-[160px] tabular"
         />
         <p className="type-caption text-text-muted">
-          The statutory figure is 33.3%. This is the ceiling on everything a member owes across
-          every cooperative at once, not per cooperative.
+          A third of gross pay (33.3%) is the common figure. This is the ceiling on everything a
+          member owes across every cooperative at once, not per cooperative.
         </p>
         {state.fieldErrors?.percentage ? (
           <p className="type-caption text-danger">{state.fieldErrors.percentage}</p>
@@ -129,7 +128,7 @@ export function DeductionPolicyForm({ policy }: { policy: DeductionPolicy }) {
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label htmlFor="label">What this organization calls its staff ID</Label>
+        <Label htmlFor="label">What this institution calls its member ID</Label>
         <Input
           id="label"
           name="label"
@@ -138,7 +137,7 @@ export function DeductionPolicyForm({ policy }: { policy: DeductionPolicy }) {
           className="max-w-[280px]"
         />
         <Label htmlFor="pattern" className="mt-3">
-          Staff ID format
+          Member ID format
         </Label>
         <Input
           id="pattern"
@@ -148,8 +147,8 @@ export function DeductionPolicyForm({ policy }: { policy: DeductionPolicy }) {
           className="max-w-[280px]"
         />
         <p className="type-caption text-text-muted">
-          A regular expression. The default matches a six-digit IPPIS number; it is editable in
-          case Clarix ever serves an organization that is not IPPIS-based.
+          A regular expression every member ID must match. The default accepts a six-digit
+          number.
         </p>
         {state.fieldErrors?.pattern ? (
           <p className="type-caption text-danger">{state.fieldErrors.pattern}</p>

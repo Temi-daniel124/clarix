@@ -61,8 +61,8 @@ export function ProfileSections({
       <Section
         value="salary"
         icon={Wallet}
-        title="Salary information"
-        summary="The confirmed figures your deduction limit is based on"
+        title="Income"
+        summary="The confirmed figures your repayment limit is based on"
       >
         <SalaryPanel
           gross={salary.gross}

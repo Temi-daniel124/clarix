@@ -28,12 +28,12 @@ const SAVINGS_AND_LOANS: Faq[] = [
   {
     question: "How does Clarix work out how much I can borrow?",
     answer:
-      "FMC Abeokuta sets one ceiling on how much of your salary may go out in deductions each month: 33.3% of your gross pay. Clarix works out that figure from the salary on the payslip you confirmed, then subtracts every monthly repayment you already owe across all your cooperatives. What is left is what a new loan's monthly repayment can be.",
+      "Your repayment limit is the most that may go out in loan repayments each month: a share of your income, set by your cooperative or the institution it belongs to (often a third of gross pay). Clarix works it out from the income you confirmed, then subtracts every monthly repayment you already owe across all your cooperatives. What is left is what a new loan's monthly repayment can be.",
   },
   {
     question: "Why do loans from my other cooperatives count against my limit?",
     answer:
-      "Because they come out of the same salary. A cooperative that can only see its own records has no way of knowing what is already being deducted elsewhere, which is how people end up approved for more than their pay can carry. Clarix adds up the total so that the limit means something.",
+      "Because they come out of the same income. A cooperative that can only see its own records has no way of knowing what is already being deducted elsewhere, which is how people end up approved for more than their pay can carry. Clarix adds up the total so that the limit means something.",
   },
   {
     question: "Can other cooperatives see my savings or my loans?",
@@ -64,19 +64,19 @@ const SAVINGS_AND_LOANS: Faq[] = [
 
 const MY_ACCOUNT: Faq[] = [
   {
-    question: "Where does my salary figure come from?",
+    question: "Where does my income figure come from?",
     answer:
-      "Only from the payslip you uploaded and confirmed. Clarix has no connection to payroll and never reads your pay from anywhere else, which is why the figures are labelled as coming from that document everywhere they appear.",
+      "Only from the proof of income you uploaded and confirmed. Clarix has no connection to payroll or to your bank and never reads your income from anywhere else, which is why the figures are labelled as coming from that document everywhere they appear.",
   },
   {
-    question: "My pay has changed. What do I do?",
+    question: "My income has changed. What do I do?",
     answer:
-      "Open Profile, go to Salary information and choose Re-upload payslip. You confirm the new figures the same way you did at sign-up, and every limit in Clarix is worked out again from them straight away.",
+      "Open Profile, go to Income and choose Upload new proof. You confirm the new figures the same way you did at sign-up, and every limit in Clarix is worked out again from them straight away.",
   },
   {
-    question: "Who can see my payslip?",
+    question: "Who can see my proof of income?",
     answer:
-      "You, and nobody else. It is stored in a private area no other account can reach. An officer at a cooperative you belong to can see the salary figures your limit is based on, because that is what they are assessing, but never the document itself.",
+      "You, and nobody else. It is stored in a private area no other account can reach. An officer at a cooperative you belong to can see the income figures your limit is based on, because that is what they are assessing, but never the document itself.",
   },
   {
     question: "How do I change my password or my contact details?",
@@ -100,7 +100,7 @@ export default function HelpPage() {
     <div className="mx-auto w-full max-w-[760px] px-5 py-8 md:px-8 md:py-10">
       <h1 className="type-page-title text-text">Help</h1>
       <p className="type-body mt-3 max-w-[560px] text-text-secondary">
-        The questions employees ask most, answered plainly. If none of these covers it, send a
+        The questions members ask most, answered plainly. If none of these covers it, send a
         message at the bottom.
       </p>
 

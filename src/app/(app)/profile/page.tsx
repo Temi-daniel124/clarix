@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Profile" };
 /**
  * Profile / Settings (blueprint 6.2).
  *
- * Where an employee manages their own account, and deliberately nothing cooperative-specific:
+ * Where a member manages their own account, and deliberately nothing cooperative-specific:
  * every figure on this screen belongs to the person, not to any cooperative they have joined.
  *
  * A short identity summary at the top, then the four sections, then Log out set apart at the
@@ -43,6 +43,14 @@ export default async function ProfilePage() {
   const organization = Array.isArray(profile.organizations)
     ? profile.organizations[0]
     : profile.organizations;
+  const identityLine = [
+    organization?.name,
+    profile.employee_id
+      ? `${organization?.employee_id_label ?? "Member ID"} ${profile.employee_id}`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const sourceDocument = Array.isArray(profile.documents)
     ? profile.documents[0]
     : profile.documents;
@@ -61,14 +69,11 @@ export default async function ProfilePage() {
 
         <div className="min-w-0">
           <h1 className="type-page-title truncate text-text">{profile.name ?? "Your account"}</h1>
-          {/* Wraps rather than truncates: the staff ID is the half a cooperative asks for, and
+          {/* Wraps rather than truncates: the member ID is the half a cooperative asks for, and
               on a narrow screen a truncating line is exactly where it would be lost. */}
-          <p className="type-secondary mt-1 text-text-secondary">
-            {organization?.name ?? "FMC Abeokuta"}
-            {profile.employee_id
-              ? ` · ${organization?.employee_id_label ?? "Staff ID"} ${profile.employee_id}`
-              : ""}
-          </p>
+          {identityLine ? (
+            <p className="type-secondary mt-1 text-text-secondary">{identityLine}</p>
+          ) : null}
         </div>
       </header>
 

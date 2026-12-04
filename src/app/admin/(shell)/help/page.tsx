@@ -37,12 +37,12 @@ const MEMBERS: Faq[] = [
   {
     question: "Why do some members show as “not on Clarix yet”?",
     answer:
-      "Because you imported them and they have not signed up. Your roster is what your cooperative knows; a Clarix account is what that person creates. The moment they sign up and enter the staff ID you imported, their membership and the savings balance you recorded appear on their side automatically. You do not have to do anything.",
+      "Because you imported them and they have not signed up. Your roster is what your cooperative knows; a Clarix account is what that person creates. The moment they sign up and enter the member ID you imported, their membership and the savings balance you recorded appear on their side automatically. You do not have to do anything.",
   },
   {
     question: "How do I add one member without running the whole import again?",
     answer:
-      "Members, then Add member. Three fields: name, staff ID, and an opening balance if they are transferring in with savings already standing. It writes the same kind of record the import does.",
+      "Members, then Add member. Three fields: name, member ID, and an opening balance if they are transferring in with savings already standing. It writes the same kind of record the import does.",
   },
   {
     question: "What does recording a contribution actually do?",
@@ -60,7 +60,7 @@ const LOANS: Faq[] = [
   {
     question: "What does “available capacity” mean on an application?",
     answer:
-      "FMC Abeokuta caps total salary deductions at 33.3% of gross pay. Clarix works that figure out from the member's confirmed payslip, subtracts every monthly repayment they already owe across all their cooperatives, and shows you what is left. The member sees the same number on their own screen.",
+      "Each member has a repayment limit: the share of their income that may go out in repayments each month, set by your cooperative or its institution (often a third of gross pay). Clarix works it out from the member's confirmed income, subtracts every monthly repayment they already owe across all their cooperatives, and shows you what is left. The member sees the same number on their own screen.",
   },
   {
     question: "Which other cooperatives does that figure include?",
@@ -80,7 +80,7 @@ const LOANS: Faq[] = [
   {
     question: "An application disappeared before I decided. Why?",
     answer:
-      "A reservation holds capacity for a limited window: seven days by default, so that one cooperative cannot freeze a member's salary indefinitely by sitting on a request. Once it lapses, the capacity returns to the member. The queue flags anything close to lapsing in amber before that happens.",
+      "A reservation holds capacity for a limited window: seven days by default, so that one cooperative cannot freeze a member's repayment limit indefinitely by sitting on a request. Once it lapses, the capacity returns to the member. The queue flags anything close to lapsing in amber before that happens.",
   },
   {
     question: "How do I mark a loan as fully repaid?",
@@ -108,7 +108,7 @@ const SETTINGS: Faq[] = [
   {
     question: "Why does my loan product ask for a savings percentage?",
     answer:
-      "It is your own rule: how much of a requested amount a member must already have saved with you. It is checked separately from the salary deduction cap, and the review screen shows both, because an application can satisfy one and fail the other.",
+      "It is your own rule: how much of a requested amount a member must already have saved with you. It is checked separately from the repayment limit, and the review screen shows both, because an application can satisfy one and fail the other.",
   },
   {
     question: "What is reconciliation for?",
@@ -126,7 +126,7 @@ const OFFICER_MEMBERS: Faq[] = [
   {
     question: "Why do some members show as “not on Clarix yet”?",
     answer:
-      "Because they were imported and have not signed up. The roster is what the cooperative knows; a Clarix account is what that person creates. When they sign up and enter the staff ID that was imported, their membership and the savings balance already recorded appear on their side automatically.",
+      "Because they were imported and have not signed up. The roster is what the cooperative knows; a Clarix account is what that person creates. When they sign up and enter the member ID that was imported, their membership and the savings balance already recorded appear on their side automatically.",
   },
   {
     question: "What does recording a contribution actually do?",
@@ -141,7 +141,7 @@ const OFFICER_MEMBERS: Faq[] = [
   {
     question: "Where does the capacity figure on a member's profile come from?",
     answer:
-      "FMC Abeokuta caps total salary deductions at 33.3% of gross pay. Clarix works that out from the member's confirmed payslip, subtracts every monthly repayment they already owe across all their cooperatives, and shows what is left. You see one combined total and never which other cooperative it came from: the member sees the same number on their own screen.",
+      "Each member has a repayment limit: the share of their income that may go out in repayments each month, set by the cooperative or its institution (often a third of gross pay). Clarix works it out from the member's confirmed income, subtracts every monthly repayment they already owe across all their cooperatives, and shows what is left. You see one combined total and never which other cooperative it came from: the member sees the same number on their own screen.",
   },
 ];
 
@@ -164,7 +164,7 @@ const OFFICER_LOANS: Faq[] = [
   {
     question: "An application vanished before anyone decided it. Why?",
     answer:
-      "A reservation holds capacity for a limited window: seven days by default, so one cooperative cannot freeze a member's salary indefinitely by sitting on a request. Once it lapses, the capacity returns to the member. The queue flags anything close to lapsing in amber first.",
+      "A reservation holds capacity for a limited window: seven days by default, so one cooperative cannot freeze a member's repayment limit indefinitely by sitting on a request. Once it lapses, the capacity returns to the member. The queue flags anything close to lapsing in amber first.",
   },
   {
     question: "Why can I not see the audit log?",

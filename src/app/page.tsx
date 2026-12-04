@@ -74,12 +74,12 @@ const SECTIONS = [
   {
     icon: Landmark,
     heading: "What you see",
-    body: "Every cooperative you belong to in one place, savings, loans and what is being deducted from your salary each month, added up correctly across all of them.",
+    body: "Every cooperative you belong to in one place, savings, loans and what you repay each month, added up correctly across all of them.",
   },
   {
     icon: Building2,
     heading: "What your cooperative sees",
-    body: "Before approving a loan, your cooperative sees one figure: how much of your agreed deduction limit is already committed, and how much room is genuinely left.",
+    body: "Before approving a loan, your cooperative sees one figure: how much of your repayment limit is already committed, and how much room is genuinely left.",
   },
   {
     icon: ShieldCheck,
@@ -90,14 +90,14 @@ const SECTIONS = [
 
 const FAQ = [
   {
-    question: "Does Clarix take money from my salary?",
+    question: "Does Clarix take money from my income?",
     answer:
-      "No. Clarix never holds, moves or deducts money. It records deductions that your cooperatives already arrange through payroll, so that the total can be checked against your limit before another loan is added.",
+      "No. Clarix never holds, moves or deducts money. It records the repayments your cooperatives already arrange with you, so that the total can be checked against your limit before another loan is added.",
   },
   {
-    question: "Is Clarix connected to IPPIS or the hospital's payroll?",
+    question: "Is Clarix connected to my employer's payroll or my bank?",
     answer:
-      "No. There is no live payroll connection. Your salary figure comes from a payslip you upload yourself and confirm on screen, and your cooperative obligations come from Clarix's own records.",
+      "No. There is no live payroll or bank connection. Your income figure comes from proof of income you upload yourself and confirm on screen, and your cooperative obligations come from Clarix's own records.",
   },
   {
     question: "Can one cooperative see what I owe another one?",
@@ -105,9 +105,9 @@ const FAQ = [
       "No. A cooperative deciding on your loan sees only the combined monthly amount already committed and the capacity left over. It never sees which cooperative holds what, or any savings balance but its own.",
   },
   {
-    question: "Where does the one-third limit come from?",
+    question: "Where does the repayment limit come from?",
     answer:
-      "Section 5 of the Nigerian Labour Act caps total deductions from wages at one third. Your organization sets the exact percentage and whether it applies to gross or net pay; every cooperative inherits that same setting.",
+      "From your cooperative, or the institution it belongs to. Where repayments come out of wages, the Labour Act caps total deductions at one third, so a third of gross pay is the common figure. Whoever sets it chooses the exact percentage and whether it applies to gross or net income, and the limit always covers every cooperative you belong to at once.",
   },
   {
     question: "How does a cooperative join Clarix?",
@@ -204,8 +204,8 @@ export default function LandingPage() {
             <div>
               <h2 className="type-section text-text">Know before you borrow.</h2>
               <p className="type-secondary mt-2 max-w-[420px] text-text-secondary">
-                Create your account, confirm your salary from a payslip, and see every
-                cooperative you belong to in one place.
+                Create your account, join your cooperatives, and see every one you belong to in
+                one place.
               </p>
             </div>
 
@@ -218,7 +218,7 @@ export default function LandingPage() {
           <div className="mt-12 flex flex-col gap-4 border-t border-border pt-8 md:flex-row md:items-center md:justify-between">
             <Logo />
             <p className="type-caption text-text-muted">
-              Built for the staff cooperatives of Federal Medical Centre, Abeokuta.
+              Built for Nigerian cooperatives and the people who belong to them.
             </p>
           </div>
         </div>

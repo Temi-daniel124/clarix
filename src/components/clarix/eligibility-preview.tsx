@@ -15,7 +15,7 @@ import { CapacityMeter } from "./capacity-meter";
  * product rather than an illustration of a metaphor for it, so this is the actual eligibility
  * check, running the actual arithmetic from docs/DATA-MODEL.md § Step 1/Step 2, on a loop:
  *
- *     cap       = gross salary x the organization's maximum deduction percentage
+ *     cap       = gross income x the repayment policy's maximum percentage
  *     committed = monthly repayments already reserved or active, across every cooperative
  *     available = cap - committed
  *
@@ -35,7 +35,7 @@ type Frame = {
 };
 
 const FRAMES: Frame[] = [
-  { committed: 0, proposed: 0, note: "Reading salary basis from the confirmed payslip" },
+  { committed: 0, proposed: 0, note: "Reading income from the confirmed proof" },
   { committed: 54_000, proposed: 0, note: "Adding obligations from every cooperative" },
   { committed: 54_000, proposed: 18_000, note: "Checking a request of ₦18,000 a month" },
   { committed: 54_000, proposed: 34_000, note: "Checking a request of ₦34,000 a month" },
@@ -103,7 +103,7 @@ export function EligibilityPreview({
               pace === "calm" ? "text-white" : "text-text",
             )}
           >
-            One salary, every cooperative
+            One income, every cooperative
           </p>
         </div>
 

@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/signup" },
   title: "Create your account",
   description:
-    "Create one Clarix account for every cooperative you belong to at Federal Medical Centre, Abeokuta.",
+    "Create one Clarix account for every cooperative you belong to.",
 };
 
 export default function SignUpPage() {

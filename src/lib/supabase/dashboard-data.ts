@@ -254,7 +254,7 @@ function buildInsights({
   if (salaryConfirmed && capacity.cap > 0 && capacity.committed === 0) {
     insights.push({
       id: "capacity-free",
-      text: "Nothing is committed against your salary through Clarix, so your full monthly limit is available.",
+      text: "Nothing is committed against your income through Clarix, so your full repayment limit is available.",
       href: null,
     });
   }

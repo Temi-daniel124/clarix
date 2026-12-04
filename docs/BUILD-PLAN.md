@@ -273,7 +273,7 @@ Read: D034, `docs/DATA-MODEL.md` → R2 planned schema, `docs/EDGE-CASES.md` E01
   Member and the import use the cooperative's own ID rule (falling back to the institution's until
   the migration applies).
 
-### ☐ 3.2 Copy sweep
+### ☑ 3.2 Copy sweep
 - Replace every FMC, Federal Medical Centre, IPPIS, hospital, "employee", "salary", "staff ID" and
   `fmcabeokuta.org.ng` string in `src` with the D034/D035 words (`DESIGN_SYSTEM.md` §8). Placeholders
   become `name@yourcooperative.ng`.
@@ -281,6 +281,13 @@ Read: D034, `docs/DATA-MODEL.md` → R2 planned schema, `docs/EDGE-CASES.md` E01
 - Rewrite the privacy notice for any cooperative (NDPA 2023), listing bank statements and declared
   income as data Clarix may hold (only once Phase 7 ships them; until then, say what is collected now).
 - **Accept when:** the test passes and the owner reads the privacy notice on the Preview.
+- **Built (in review):** every user-facing string in `src` now uses Member, Income, Proof of income,
+  Repayment limit and Member ID; placeholders read `name@yourcooperative.ng`. The guard is
+  `src/lib/no-employer-copy.test.ts` (reads string literals and JSX text with the TypeScript
+  parser; headings an old sheet may carry are marked `not-copy:`). The privacy notice names no
+  employer and says plainly that Clarix collects no bank statements, BVN or bank logins today.
+  Still to come: the meter's "Available capacity" label (Phase 4 rebuilds it as Available to
+  borrow / Room left) and notification text written by SQL functions.
 
 ### ☐ 3.3 Onboarding without a salary
 - Onboarding becomes: name and phone → join or find a cooperative → (optional) member ID → (optional)

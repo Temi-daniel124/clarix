@@ -89,7 +89,7 @@ export function PlatformAdmins({
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder="name@fmcabeokuta.org.ng"
+              placeholder="name@yourcooperative.ng"
               className="max-w-[360px]"
             />
           </div>

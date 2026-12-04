@@ -24,12 +24,12 @@ const SLIDES = [
   {
     icon: Layers,
     title: "Every cooperative, in one place",
-    body: "Whether you belong to one cooperative or four, Clarix shows your savings, your loans and what is being deducted from your salary, added up correctly across all of them.",
+    body: "Whether you belong to one cooperative or four, Clarix shows your savings, your loans and what you repay each month, added up correctly across all of them.",
   },
   {
     icon: Scale,
     title: "Know before you borrow",
-    body: "Before a cooperative approves a loan, Clarix checks whether the repayment actually fits what is left of your salary once every other deduction is counted.",
+    body: "Before a cooperative approves a loan, Clarix checks whether the repayment actually fits what is left of your repayment limit once every other loan is counted.",
   },
   {
     icon: ShieldCheck,

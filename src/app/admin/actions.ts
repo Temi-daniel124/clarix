@@ -83,7 +83,7 @@ export async function saveCooperativeProfileAction(
   }
 
   revalidatePath("/admin", "layout");
-  return { saved: "Profile updated. Employees browsing Discovery see this." };
+  return { saved: "Profile updated. People browsing Discovery see this." };
 }
 
 /* ---------------------------------------------------------------------------

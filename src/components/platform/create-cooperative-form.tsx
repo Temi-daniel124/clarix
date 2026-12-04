@@ -88,8 +88,8 @@ export function CreateCooperativeForm({ institutions }: { institutions: { id: st
             />
             <input type="hidden" name="institutionId" value={institutionId} />
             <p className="type-caption text-text-muted">
-              Only for a cooperative inside a hospital, university or company whose cooperatives
-              share a repayment policy. A market, transport or community cooperative has none.
+              Only for a cooperative inside one workplace, such as a university, company or
+              agency, whose cooperatives share a repayment policy. A market, transport or community cooperative has none.
             </p>
           </div>
         ) : (
@@ -103,7 +103,7 @@ export function CreateCooperativeForm({ institutions }: { institutions: { id: st
             name="note"
             maxLength={400}
             autoComplete="off"
-            placeholder="Which staff cooperative at FMC Abeokuta this is"
+            placeholder="Who asked for it, and where they meet"
           />
           <p className="type-caption text-text-muted">
             Only platform admins ever see this. It is not part of the cooperative&rsquo;s public
@@ -127,7 +127,7 @@ export function CreateCooperativeForm({ institutions }: { institutions: { id: st
             type="email"
             required
             autoComplete="off"
-            placeholder="name@fmcabeokuta.org.ng"
+            placeholder="name@yourcooperative.ng"
           />
           {state.fieldErrors?.adminEmail ? (
             <p className="type-caption text-danger">{state.fieldErrors.adminEmail}</p>

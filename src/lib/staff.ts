@@ -75,7 +75,7 @@ export const PERMISSION_PRESETS = {
   can_approve: {
     label: "Can also approve loans",
     description:
-      "Everything above, plus deciding loan applications: the cooperative's money, committed against a member's salary.",
+      "Everything above, plus deciding loan applications: the cooperative's money, counted against a member's repayment limit.",
     permissions: {
       can_view_members: true,
       can_record_savings: true,

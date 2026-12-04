@@ -42,8 +42,8 @@ export function EmployeeIdForm({
     <div className="pt-10">
       <h1 className="type-page-title text-text">What is your {label}?</h1>
       <p className="type-body mt-3 text-text-secondary">
-        This is what lets your cooperatives find you, and it is the number your salary is paid
-        against.
+        This is the number your cooperatives know you by, so it is what links you to the records
+        they already hold.
       </p>
 
       {state.error ? (

@@ -132,7 +132,7 @@ export function LoanDecision({
         </h2>
         <p className="type-body mt-2 max-w-[520px] text-text-secondary">
           {approved
-            ? `${formatNaira(monthlyRepayment)} a month is now committed against ${memberName}'s salary, and they have been told.`
+            ? `${formatNaira(monthlyRepayment)} a month is now committed against ${memberName}'s repayment limit, and they have been told.`
             : `The hold on ${memberName}'s capacity is released, and they have been told. That capacity is free for their other requests straight away.`}
         </p>
       </div>

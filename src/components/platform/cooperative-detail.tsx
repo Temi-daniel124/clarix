@@ -193,8 +193,8 @@ export function CooperativeDetail({ entry }: { entry: DirectoryEntry }) {
               </p>
               <p className="type-secondary mt-2 max-w-[520px] text-text-secondary">
                 {entry.status === "active"
-                  ? "It keeps every record it holds and stops appearing to employees looking for a cooperative to join."
-                  : "It becomes visible again to employees browsing for a cooperative to join."}
+                  ? "It keeps every record it holds and stops appearing to people looking for a cooperative to join."
+                  : "It becomes visible again to people browsing for a cooperative to join."}
               </p>
 
               <Button

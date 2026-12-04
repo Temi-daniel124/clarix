@@ -55,7 +55,7 @@ export function CooperativeProfileForm({
           ) : (
             <Eye className="size-4" aria-hidden strokeWidth={2} />
           )}
-          {previewing ? "Back to editing" : "Preview as an employee"}
+          {previewing ? "Back to editing" : "Preview as a member"}
         </Button>
       </div>
 
@@ -92,7 +92,7 @@ export function CooperativeProfileForm({
                 name="description"
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
-                placeholder="A sentence or two an employee can read and know whether this is for them."
+                placeholder="A sentence or two a member can read and know whether this is for them."
                 aria-invalid={Boolean(state.fieldErrors?.description)}
               />
               <p className="type-caption text-text-muted">
@@ -151,7 +151,7 @@ function DiscoveryPreview({
   return (
     <div className="mt-6">
       <p className="type-caption text-text-muted">
-        This is the Discovery profile an employee reads before applying.
+        This is the Discovery profile a member reads before applying.
       </p>
 
       <div className="mt-3 rounded-feature border border-border bg-surface p-6 md:p-8">
@@ -168,7 +168,7 @@ function DiscoveryPreview({
         <h3 className="type-page-title mt-5 text-text">{name || "Your cooperative"}</h3>
 
         <p className="type-body mt-3 max-w-[560px] text-text-secondary">
-          {description.trim() || "No description yet: an employee would see nothing here."}
+          {description.trim() || "No description yet: a member would see nothing here."}
         </p>
 
         <div className="mt-8 border-t border-border pt-6">
@@ -196,7 +196,7 @@ function DiscoveryPreview({
             Requirements to join
           </h4>
           <p className="type-secondary mt-3 text-text-secondary">
-            {requirements.trim() || "None stated: an employee would see nothing here."}
+            {requirements.trim() || "None stated: a member would see nothing here."}
           </p>
         </div>
       </div>

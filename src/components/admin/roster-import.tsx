@@ -456,7 +456,7 @@ function RowReview({
                   Row
                 </th>
                 <th scope="col" className="pb-3 type-caption uppercase tracking-[0.08em] text-text-muted">
-                  Staff ID
+                  Member ID
                 </th>
                 <th scope="col" className="pb-3 type-caption uppercase tracking-[0.08em] text-text-muted">
                   Name
@@ -475,7 +475,7 @@ function RowReview({
                   <td className="py-3 pr-4 type-secondary tabular text-text-muted">{row.index + 1}</td>
                   <td className="py-3 pr-3">
                     <Input
-                      aria-label={`Staff ID, row ${row.index + 1}`}
+                      aria-label={`Member ID, row ${row.index + 1}`}
                       value={row.employeeId}
                       onChange={(event) => onEdit(row.index, { employeeId: event.target.value })}
                       className="h-10 w-32 tabular"
@@ -579,7 +579,7 @@ function ImportSummary({
         {result.waiting ? (
           <>
             The other {result.waiting} are waiting: the moment each of them signs up and enters
-            their staff ID, their membership and the balance you imported appear on their side
+            their member ID, their membership and the balance you imported appear on their side
             automatically.
           </>
         ) : null}
@@ -590,7 +590,7 @@ function ImportSummary({
 
 /** A blank CSV with the canonical headings, for a cooperative whose own sheet is too irregular. */
 function downloadTemplate() {
-  const csv = "Employee ID,Name,Savings Balance\n204817,Adaeze Obi,120000\n";
+  const csv = "Member ID,Name,Savings Balance\n204817,Adaeze Obi,120000\n";
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
   const link = document.createElement("a");
   link.href = url;

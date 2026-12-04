@@ -8,7 +8,7 @@
  */
 
 export const ROSTER_FIELDS = {
-  employeeId: { label: "Employee ID", required: true },
+  employeeId: { label: "Member ID", required: true },
   name: { label: "Name", required: false },
   savingsBalance: { label: "Savings balance", required: false },
 } as const;
@@ -18,18 +18,28 @@ export type RosterField = keyof typeof ROSTER_FIELDS;
 export const ROSTER_FIELD_ORDER: RosterField[] = ["employeeId", "name", "savingsBalance"];
 
 /**
- * The synonym dictionary MVP-SCOPE.md P0 #2 asks for. These are the headings real FMC Abeokuta
- * cooperative sheets actually use, IPPIS is the payroll system's own name for the staff number,
- * and "contribution" is the word most cooperatives use for savings.
+ * The synonym dictionary MVP-SCOPE.md P0 #2 asks for. These are the headings real cooperative
+ * sheets actually use (a payroll number often stands in for the member ID), and "contribution" is
+ * the word most cooperatives use for savings.
  */
 const SYNONYMS: Record<RosterField, string[]> = {
   employeeId: [
+    "member id",
+    "member no",
+    "member number",
+    "membership number",
+    // not-copy: headings an older sheet may still carry.
     "employee id",
     "employeeid",
+    // not-copy: as above.
     "employee number",
+    // not-copy: headings an older sheet may still carry.
     "ippis",
+    // not-copy: as above.
     "ippis no",
+    // not-copy: as above.
     "ippis number",
+    // not-copy: as above.
     "staff id",
     "staff no",
     "staff number",
@@ -161,7 +171,7 @@ export type PrepareOptions = {
  * Validates every row against the mapping, and flags duplicates within the file itself.
  *
  * "Needs review" and "invalid" are deliberately different: a row with no savings figure is
- * probably a member with no savings yet and imports fine at zero, while a row with no staff ID
+ * probably a member with no savings yet and imports fine at zero, while a row with no member ID
  * cannot be matched to anybody, ever, and is excluded rather than guessed at.
  */
 export function prepareRows(
@@ -181,14 +191,14 @@ export function prepareRows(
     const rawBalance = readCell(row, mapping.savingsBalance);
 
     if (!employeeId) {
-      issues.push("No staff ID, so this row cannot be matched to anybody.");
+      issues.push("No member ID, so this row cannot be matched to anybody.");
     } else if (pattern && !pattern.test(employeeId)) {
-      issues.push("This staff ID does not match the format FMC Abeokuta uses.");
+      issues.push("This member ID does not match the format your cooperative uses.");
     }
 
     const previous = employeeId ? seen.get(employeeId) : undefined;
     if (employeeId && previous !== undefined) {
-      issues.push(`The same staff ID appears on row ${previous + 1}.`);
+      issues.push(`The same member ID appears on row ${previous + 1}.`);
     } else if (employeeId) {
       seen.set(employeeId, index);
     }
@@ -198,13 +208,13 @@ export function prepareRows(
       issues.push("That savings figure is not a number.");
     }
 
-    if (!name) issues.push("No name: the member will show as their staff ID alone.");
+    if (!name) issues.push("No name: the member will show as their member ID alone.");
 
     const fatal = issues.some(
       (issue) =>
-        issue.startsWith("No staff ID") ||
-        issue.startsWith("The same staff ID") ||
-        issue.startsWith("This staff ID") ||
+        issue.startsWith("No member ID") ||
+        issue.startsWith("The same member ID") ||
+        issue.startsWith("This member ID") ||
         issue.startsWith("That savings figure"),
     );
 

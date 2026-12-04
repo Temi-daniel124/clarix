@@ -49,7 +49,7 @@ async function callerCooperative(): Promise<{ id: string; name: string } | null>
 
 const addMemberSchema = z.object({
   name: z.string().trim().min(2, "Enter the member's name.").max(120),
-  employeeId: z.string().trim().min(1, "Enter their staff ID."),
+  employeeId: z.string().trim().min(1, "Enter their member ID."),
   savingsBalance: z.string().trim(),
 });
 

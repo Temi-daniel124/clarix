@@ -56,7 +56,7 @@ export function PayslipEvidence({
         </span>
 
         <div className="min-w-0 flex-1">
-          <h2 className="type-card-title text-text">The salary this rests on</h2>
+          <h2 className="type-card-title text-text">The income this rests on</h2>
           <p className="type-secondary mt-2 max-w-[520px] text-text-secondary">
             Every figure above is worked out from what this member confirmed their pay to be. This
             is the payslip they confirmed it from, so you can check the two agree before committing
