@@ -28,7 +28,7 @@ export function AddMemberForm({
   employeeIdPattern,
   employeeIdLabel,
 }: {
-  employeeIdPattern: string;
+  employeeIdPattern: string | null;
   employeeIdLabel: string;
 }) {
   const [state, formAction, pending] = useActionState(addMemberAction, INITIAL);

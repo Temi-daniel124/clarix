@@ -956,6 +956,32 @@ Because the tab bar floats over the page rather than docking to a light bar, tha
 off-white disc over whatever content scrolled beneath, which did not read as premium. The ring is
 gone; the button grows out of the bar instead (R2 1.4b).
 
+### D052: Institutions keep the `organizations` table; R1 identity columns are deprecated, not dropped
+**Status:** Locked (implementation choice for BUILD-PLAN 3.1, which asked for it to be recorded)
+**Decision:**
+- The institution of D034 is the existing `organizations` table, renamed only in the interface and
+  in a table comment. Renaming the table would touch every policy, function and query that names it
+  for no change in behaviour, the same reasoning as D034's "users stays users".
+- `cooperatives.organization_id` and `users.organization_id` become nullable. Only the Super Admin
+  may change a cooperative's institution (a trigger enforces it), because leaving one would lift its
+  repayment cap (D035).
+- The member ID moves to `cooperative_memberships.member_number` with the label, pattern and
+  "required" flag on `cooperatives`. `users.employee_id` and `users.organization_id` are **kept,
+  deprecated**: copied into `member_number` (and the institution's policy row), still read as a
+  fallback for R1 accounts, never set for new accounts by signup. They are dropped in a later
+  migration once no screen reads them, rather than in 3.1, so the migration that lands with 3.1
+  changes no screen that is not rebuilt in the same chain.
+- Repayment policy lives in `repayment_policies` (one row per institution, optionally one per
+  cooperative). FMC's five cooperatives get no row of their own and inherit their institution's,
+  which is copied from today's values, so their limits are unchanged. The Super Admin's R1 policy
+  screen keeps editing `organizations.deduction_*`, which a trigger copies into the institution row,
+  until Phase 6 rebuilds that screen on the new table.
+- A member who is not an active member of any cooperative has the policy of the institution their R1
+  account was attached to, or none (limit "Not assessed yet").
+**Rationale:** the smallest schema change that makes a cooperative without an institution work end
+to end and keeps every FMC limit identical (BUILD-PLAN 3.1 acceptance), without a rename or a drop
+that `main`'s code would trip over.
+
 ---
 
 ## Standing operational constraints

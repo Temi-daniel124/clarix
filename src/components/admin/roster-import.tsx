@@ -48,7 +48,7 @@ export function RosterImport({
   employeeIdPattern,
   cooperativeName,
 }: {
-  employeeIdPattern: string;
+  employeeIdPattern: string | null;
   cooperativeName: string;
 }) {
   const reduceMotion = useReducedMotion();

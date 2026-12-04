@@ -37,7 +37,7 @@ export default async function ReviewPage() {
       <StepIndicator current="review" />
       <ReviewForm
         documentId={document.id}
-        employeeIdLabel={context.organization.employeeIdLabel}
+        employeeIdLabel={context.memberId.label}
         employeeId={context.state.employeeId}
         filename={document.original_filename}
         extracted={{

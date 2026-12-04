@@ -340,6 +340,15 @@ users
 
 `handle_new_auth_user()` stops attaching new users to any organisation.
 
+Built in migration `20261204090000` (BUILD-PLAN 3.1), with the choices in D052: the table keeps the
+name `organizations`; `users.employee_id` and `users.organization_id` are kept as deprecated
+nullable columns (copied, not dropped) until nothing reads them. `member_number` is set through
+`set_member_number(membership, value)` (the member, or staff with `can_import_members`; staff changes
+audited) and checked against the cooperative's pattern by a trigger. FMC's cooperatives start with
+the institution's label and pattern and `member_id_required = true`. Only the Super Admin may change
+`cooperatives.organization_id`. The roster link matches on `member_number`, falling back to
+`users.employee_id`, and also runs when a member adds their number after joining.
+
 ### Repayment policy per cooperative (BUILD-PLAN 3.1, D035)
 
 ```
@@ -354,6 +363,15 @@ repayment_policies
 
 Limit for a member = **min** over their active memberships of (their income on that policy's basis ×
 that policy's percentage). FMC's five cooperatives are seeded with gross / 33.3%, matching today.
+
+Built in migration `20261204090100` (BUILD-PLAN 3.1). `effective_repayment_policy(cooperative)` is
+the cooperative's row, else its institution's, else gross at 33.3%, capped at the institution's
+percentage; a trigger refuses a cooperative row above it. `member_cap(user)` is the min above (an
+income the basis has no figure for counts as 0); with no active membership it uses the R1 account's
+institution row, else 0. `capacity_core` and `submit_loan_application` call it. FMC's cooperatives
+have no row of their own and inherit the institution row, which a trigger keeps equal to
+`organizations.deduction_basis / deduction_max_percentage` until Phase 6 (D052). With no
+institution, the reservation window is the cooperative's override, else 7 days.
 
 ### Income evidence (BUILD-PLAN 7.1, D035)
 

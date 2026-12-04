@@ -120,6 +120,7 @@ export type Database = {
           created_at: string
           id: string
           joined_at: string | null
+          member_number: string | null
           savings_balance: number
           status: Database["public"]["Enums"]["membership_status"]
           user_id: string
@@ -129,6 +130,7 @@ export type Database = {
           created_at?: string
           id?: string
           joined_at?: string | null
+          member_number?: string | null
           savings_balance?: number
           status?: Database["public"]["Enums"]["membership_status"]
           user_id: string
@@ -138,6 +140,7 @@ export type Database = {
           created_at?: string
           id?: string
           joined_at?: string | null
+          member_number?: string | null
           savings_balance?: number
           status?: Database["public"]["Enums"]["membership_status"]
           user_id?: string
@@ -225,33 +228,45 @@ export type Database = {
           created_at: string
           description: string | null
           id: string
+          member_id_label: string
+          member_id_pattern: string | null
+          member_id_required: boolean
           min_savings_ratio_default: number
           name: string
-          organization_id: string
+          organization_id: string | null
           requirements: string | null
           reservation_expiry_days_override: number | null
+          short_name: string | null
           status: Database["public"]["Enums"]["cooperative_status"]
         }
         Insert: {
           created_at?: string
           description?: string | null
           id?: string
+          member_id_label?: string
+          member_id_pattern?: string | null
+          member_id_required?: boolean
           min_savings_ratio_default?: number
           name: string
-          organization_id: string
+          organization_id?: string | null
           requirements?: string | null
           reservation_expiry_days_override?: number | null
+          short_name?: string | null
           status?: Database["public"]["Enums"]["cooperative_status"]
         }
         Update: {
           created_at?: string
           description?: string | null
           id?: string
+          member_id_label?: string
+          member_id_pattern?: string | null
+          member_id_required?: boolean
           min_savings_ratio_default?: number
           name?: string
-          organization_id?: string
+          organization_id?: string | null
           requirements?: string | null
           reservation_expiry_days_override?: number | null
+          short_name?: string | null
           status?: Database["public"]["Enums"]["cooperative_status"]
         }
         Relationships: [
@@ -751,6 +766,66 @@ export type Database = {
           },
         ]
       }
+      repayment_policies: {
+        Row: {
+          allow_declared_income: boolean
+          cooperative_id: string | null
+          created_at: string
+          evidence_max_age_months: number
+          id: string
+          income_basis: Database["public"]["Enums"]["income_basis"]
+          institution_id: string | null
+          max_percentage: number
+          sanity_band_max: number | null
+          scope: Database["public"]["Enums"]["repayment_policy_scope"]
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          allow_declared_income?: boolean
+          cooperative_id?: string | null
+          created_at?: string
+          evidence_max_age_months?: number
+          id?: string
+          income_basis?: Database["public"]["Enums"]["income_basis"]
+          institution_id?: string | null
+          max_percentage?: number
+          sanity_band_max?: number | null
+          scope: Database["public"]["Enums"]["repayment_policy_scope"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          allow_declared_income?: boolean
+          cooperative_id?: string | null
+          created_at?: string
+          evidence_max_age_months?: number
+          id?: string
+          income_basis?: Database["public"]["Enums"]["income_basis"]
+          institution_id?: string | null
+          max_percentage?: number
+          sanity_band_max?: number | null
+          scope?: Database["public"]["Enums"]["repayment_policy_scope"]
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "repayment_policies_cooperative_id_fkey"
+            columns: ["cooperative_id"]
+            isOneToOne: true
+            referencedRelation: "cooperatives"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "repayment_policies_institution_id_fkey"
+            columns: ["institution_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       users: {
         Row: {
           created_at: string
@@ -759,7 +834,7 @@ export type Database = {
           id: string
           name: string | null
           notification_preferences: Json
-          organization_id: string
+          organization_id: string | null
           phone: string | null
           salary_gross: number | null
           salary_net: number | null
@@ -773,7 +848,7 @@ export type Database = {
           id: string
           name?: string | null
           notification_preferences?: Json
-          organization_id: string
+          organization_id?: string | null
           phone?: string | null
           salary_gross?: number | null
           salary_net?: number | null
@@ -787,7 +862,7 @@ export type Database = {
           id?: string
           name?: string | null
           notification_preferences?: Json
-          organization_id?: string
+          organization_id?: string | null
           phone?: string | null
           salary_gross?: number | null
           salary_net?: number | null
@@ -816,6 +891,20 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      effective_repayment_policy: {
+        Args: { target_cooperative_id: string }
+        Returns: {
+          allow_declared_income: boolean
+          evidence_max_age_months: number
+          income_basis: Database["public"]["Enums"]["income_basis"]
+          max_percentage: number
+          source: string
+        }[]
+      }
+      set_member_number: {
+        Args: { new_member_number: string | null; target_membership_id: string }
+        Returns: string | null
+      }
       capacity_for_membership: {
         Args: { proposed_monthly_repayment?: number; target_membership_id: string }
         Returns: {
@@ -1022,6 +1111,8 @@ export type Database = {
     Enums: {
       cooperative_status: "active" | "inactive"
       deduction_basis: "gross" | "net"
+      income_basis: "gross" | "net" | "average_inflow"
+      repayment_policy_scope: "institution" | "cooperative"
       document_review_status: "pending_review" | "confirmed" | "corrected"
       document_type: "payslip"
       loan_origin: "clarix" | "pre_existing"
@@ -1176,6 +1267,8 @@ export const Constants = {
     Enums: {
       cooperative_status: ["active", "inactive"],
       deduction_basis: ["gross", "net"],
+      income_basis: ["gross", "net", "average_inflow"],
+      repayment_policy_scope: ["institution", "cooperative"],
       document_review_status: ["pending_review", "confirmed", "corrected"],
       document_type: ["payslip"],
       loan_origin: ["clarix", "pre_existing"],

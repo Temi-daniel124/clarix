@@ -38,14 +38,14 @@ export async function saveEmployeeIdAction(
     ? profile?.organizations[0]
     : profile?.organizations;
 
-  if (!organization) {
-    return { error: "We could not load your employer's settings. Please try again." };
-  }
+  // An account with no institution (D034) is asked for a "Member ID" in any form.
+  const label = organization?.employee_id_label ?? "Member ID";
+  const pattern = organization?.employee_id_pattern ?? null;
 
-  if (!matchesEmployeeIdPattern(raw, organization.employee_id_pattern)) {
+  if (!matchesEmployeeIdPattern(raw, pattern)) {
     return {
       fieldErrors: {
-        employeeId: `That does not look like a valid ${organization.employee_id_label}.`,
+        employeeId: `That does not look like a valid ${label}.`,
       },
     };
   }

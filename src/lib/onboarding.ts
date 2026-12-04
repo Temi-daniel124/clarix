@@ -53,9 +53,11 @@ export function stepIndex(slug: OnboardingStepSlug): number {
  * The pattern is applied rather than hard-coded so a second organization is a row, not a code
  * change, DECISIONS.md D019 keeps the scoping columns even though v1 populates one row.
  */
-export function matchesEmployeeIdPattern(value: string, pattern: string): boolean {
+export function matchesEmployeeIdPattern(value: string, pattern: string | null): boolean {
   const trimmed = value.trim();
   if (!trimmed) return false;
+  // No pattern: any non-empty ID (D034, a cooperative's pattern is optional).
+  if (pattern === null) return true;
 
   try {
     return new RegExp(pattern).test(trimmed);

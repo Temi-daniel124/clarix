@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { loadMemberIdRule } from "@/lib/supabase/admin-data";
 import { loadStaffContext } from "@/lib/supabase/staff-context";
 import { preferredRole } from "@/lib/staff";
 import { matchesEmployeeIdPattern } from "@/lib/onboarding";
@@ -76,14 +77,7 @@ export async function addMemberAction(
 
   const supabase = await createClient();
 
-  const { data: organization } = await supabase
-    .from("organizations")
-    .select("employee_id_pattern, employee_id_label")
-    .limit(1)
-    .maybeSingle();
-
-  const pattern = organization?.employee_id_pattern ?? "^[0-9]{6}$";
-  const label = organization?.employee_id_label ?? "staff ID";
+  const { pattern, label } = await loadMemberIdRule(cooperative.id);
   const employeeId = parsed.data.employeeId.replace(/\s+/g, "");
 
   if (!matchesEmployeeIdPattern(employeeId, pattern)) {

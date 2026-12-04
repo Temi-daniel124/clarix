@@ -249,7 +249,7 @@ Read: `docs/BRAND.md`.
 
 ## Phase 3: generalisation and copy sweep (D034)
 
-### ☐ 3.1 Schema: institution optional, member ID per cooperative
+### ☑ 3.1 Schema: institution optional, member ID per cooperative
 Read: D034, `docs/DATA-MODEL.md` → R2 planned schema, `docs/EDGE-CASES.md` E01–E03, E12.
 - Rename the concept `organizations` → institution (keep the table name if renaming is risky; add a
   view or comment, and record the choice as a new decision). A cooperative may have no institution.
@@ -262,6 +262,16 @@ Read: D034, `docs/DATA-MODEL.md` → R2 planned schema, `docs/EDGE-CASES.md` E01
 - **Accept when:** pgTAP proves a new signup with no cooperative has no institution; FMC members'
   limits are identical before and after (snapshot test on the demo data); a cooperative with no
   institution can be created and used end to end.
+- **Built (r2/3-1-schema-generalise):** migrations `20261204090000` (institution optional,
+  per-cooperative member ID settings, `member_number` with `set_member_number()`, roster link by
+  number, signup attaches no institution) and `20261204090100` (`repayment_policies`,
+  `effective_repayment_policy()`, `member_cap()` = lowest across active cooperatives, used by
+  `capacity_core` and `submit_loan_application`), both applying at merge; pgTAP suite 018. Choices
+  recorded as D052 (table keeps its name; `users.employee_id` / `organization_id` deprecated, not yet
+  dropped). App: discovery and the home count list every active cooperative; onboarding works with
+  no institution ("Member ID", any form); Create Cooperative has an optional Institution; Add
+  Member and the import use the cooperative's own ID rule (falling back to the institution's until
+  the migration applies).
 
 ### ☐ 3.2 Copy sweep
 - Replace every FMC, Federal Medical Centre, IPPIS, hospital, "employee", "salary", "staff ID" and

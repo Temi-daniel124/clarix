@@ -82,10 +82,10 @@ export async function loadDashboardData(): Promise<DashboardData | null> {
         .eq("user_id", user.id),
       "the member's cooperatives",
     ),
+    // Every active cooperative the member could join, with or without an institution (D034).
     supabase
       .from("cooperatives")
       .select("id", { count: "exact", head: true })
-      .eq("organization_id", profile.organization_id)
       .eq("status", "active"),
     loadCapacity(),
     loadLoans(),

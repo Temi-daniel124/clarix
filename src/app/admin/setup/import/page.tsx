@@ -7,7 +7,7 @@ import { RosterImport } from "@/components/admin/roster-import";
 import { SetupStepIndicator } from "@/components/admin/setup-step-indicator";
 import { loadStaffContext } from "@/lib/supabase/staff-context";
 import { preferredRole } from "@/lib/staff";
-import { loadEmployeeIdPattern } from "@/lib/supabase/admin-data";
+import { loadMemberIdRule } from "@/lib/supabase/admin-data";
 import { nextAdminStepHref } from "@/lib/admin-setup";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +19,7 @@ export default async function SetupImportPage() {
   const role = staff ? preferredRole(staff.roles) : null;
   if (!role) redirect("/login");
 
-  const employeeIdPattern = await loadEmployeeIdPattern();
+  const { pattern: employeeIdPattern } = await loadMemberIdRule(role.cooperativeId);
 
   return (
     <div className="pt-2">

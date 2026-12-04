@@ -20,7 +20,7 @@ const INITIAL: StepState = {};
  * waiting for a submission to report an error, being told you were right is worth more here
  * than being told, after the fact, that you were wrong.
  *
- * The pattern comes from the organization record, so the rule is the employer's, not the app's.
+ * The pattern comes from the institution record where there is one (null: any non-empty ID, D034).
  */
 export function EmployeeIdForm({
   label,
@@ -28,7 +28,7 @@ export function EmployeeIdForm({
   hint,
 }: {
   label: string;
-  pattern: string;
+  pattern: string | null;
   hint: string;
 }) {
   const reduceMotion = useReducedMotion();
