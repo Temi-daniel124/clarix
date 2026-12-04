@@ -96,10 +96,15 @@ code is on `main` yet.
   the privacy notice is rewritten for any cooperative. The owner reads the privacy notice on the
   Preview. No migration. Database-side text (notification bodies written by SQL functions) is not
   swept yet.
+  **3.3 (onboarding without a salary) is built and in review**, stacked on 3.2: name and phone →
+  cooperatives → optional member ID per cooperative → optional proof of income; home without
+  income shows "Not assessed yet" and applying stores `pending_review`. No migration (uses 3.1's
+  `set_member_number`, with an R1 fallback until it applies). The owner times the phone path.
+  **Phase 3 is complete.**
   **Open chain, merge in order:** #24 (0.1) → #25 (0.2) → #26 (0.3) → #27 (0.4) → #28 (0.5) → #29 (0.6)
-  → #30 (1.1) → #31 (1.2) → #32 (1.3) → #33 (1.4) → #34 (1.4a) → #35 (1.4b) → #36 (1.4c) → #37 (1.4d) → #38 (1.4e) → #39 (1.5) → #40 (2.1) → #41 (2.2) → #42 (3.1) → #43 (3.2).
-  **Next step: BUILD-PLAN 3.3**
-  (onboarding without a salary).
+  → #30 (1.1) → #31 (1.2) → #32 (1.3) → #33 (1.4) → #34 (1.4a) → #35 (1.4b) → #36 (1.4c) → #37 (1.4d) → #38 (1.4e) → #39 (1.5) → #40 (2.1) → #41 (2.2) → #42 (3.1) → #43 (3.2) → #44 (3.3).
+  **Next step: BUILD-PLAN 4.1**
+  (member home).
 - **D038, Figtree's tabular figures: pass** (checked 23 Nov 2026, BUILD-PLAN 1.1). Money figures use
   Figtree; the Inter fallback is not needed and Inter is no longer loaded.
   - Chrome (desktop) and Android Chrome (Pixel 7 emulation): with `tabular-nums` all ten digits

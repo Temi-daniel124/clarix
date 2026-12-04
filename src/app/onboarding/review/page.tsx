@@ -13,7 +13,7 @@ type ExtractedFields = { gross?: number; net?: number; payPeriod?: string };
 export default async function ReviewPage() {
   const context = await loadOnboardingContext();
   if (!context) redirect("/login");
-  if (!context.state.employeeId) redirect("/onboarding/employee-id");
+  if (!context.state.hasName) redirect("/onboarding/details");
 
   const supabase = await createClient();
 
@@ -34,11 +34,9 @@ export default async function ReviewPage() {
 
   return (
     <>
-      <StepIndicator current="review" />
+      <StepIndicator current="payslip" />
       <ReviewForm
         documentId={document.id}
-        employeeIdLabel={context.memberId.label}
-        employeeId={context.state.employeeId}
         filename={document.original_filename}
         extracted={{
           gross: typeof extracted.gross === "number" ? extracted.gross : null,

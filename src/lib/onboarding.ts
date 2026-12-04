@@ -1,45 +1,46 @@
 /**
- * Employee onboarding: the step sequence and the rule for where a given account belongs.
+ * Member onboarding (BUILD-PLAN 3.3, D034/D035): the step sequence and where an account belongs.
  *
- * The sequence is the one in docs/planning/clarix-design-system.md § 6: account created, then
- * employee ID, then payslip, then review, then join a cooperative. The Welcome Tour (blueprint
- * 2.1) deliberately sits outside the numbered steps. It is skippable orientation, not a step
- * with state attached.
+ * About you (name and phone), then the cooperatives you belong to, then the member ID each of them
+ * knows you by, then proof of income. Only the first is required to reach home. A member ID is
+ * required only by a cooperative that says so; proof of income is never required, and without it
+ * the repayment limit reads "Not assessed yet" and an application is stored for review (D040).
+ * The Welcome Tour sits outside the numbered steps: it is skippable orientation, not a step.
  *
- * Which step someone lands on is derived from their record rather than stored as a cursor. An
- * employee who abandons onboarding on one device and returns on another resumes in the right
- * place, and a stored pointer can never disagree with what is actually filled in.
+ * Which step someone lands on is derived from their record rather than stored as a cursor, so a
+ * member who stops on one device resumes in the right place on another.
  */
 
 export const ONBOARDING_STEPS = [
   { slug: "account", label: "Account created", href: null },
-  { slug: "employee-id", label: "Member ID", href: "/onboarding/employee-id" },
+  { slug: "details", label: "About you", href: "/onboarding/details" },
+  { slug: "cooperatives", label: "Your cooperatives", href: "/onboarding/cooperatives" },
+  { slug: "member-id", label: "Member ID", href: "/onboarding/member-id" },
   { slug: "payslip", label: "Proof of income", href: "/onboarding/payslip" },
-  { slug: "review", label: "Review", href: "/onboarding/review" },
-  { slug: "cooperatives", label: "Join a cooperative", href: "/onboarding/cooperatives" },
 ] as const;
 
 export type OnboardingStepSlug = (typeof ONBOARDING_STEPS)[number]["slug"];
 
 export type OnboardingState = {
-  employeeId: string | null;
+  hasName: boolean;
+  hasMembership: boolean;
+  /** A cooperative they belong to requires a member ID and does not have one from them yet. */
+  missingRequiredMemberId: boolean;
   hasUploadedPayslip: boolean;
   salaryConfirmed: boolean;
-  hasMembership: boolean;
 };
 
-/** The step this account should currently be on. */
-export function nextOnboardingStep(state: OnboardingState): OnboardingStepSlug {
-  if (!state.employeeId) return "employee-id";
-  if (!state.hasUploadedPayslip) return "payslip";
-  if (!state.salaryConfirmed) return "review";
+/** The step a returning account resumes on, or null when there is nothing left to ask. */
+export function nextOnboardingStep(state: OnboardingState): OnboardingStepSlug | null {
+  if (!state.hasName) return "details";
   if (!state.hasMembership) return "cooperatives";
-  return "cooperatives";
+  if (state.missingRequiredMemberId) return "member-id";
+  return null;
 }
 
-/** True once there is nothing left to ask for: the dashboard can stand on its own. */
+/** True once home can stand on its own: a name, and every member ID a cooperative insists on. */
 export function isOnboardingComplete(state: OnboardingState): boolean {
-  return Boolean(state.employeeId) && state.salaryConfirmed;
+  return state.hasName && !state.missingRequiredMemberId;
 }
 
 export function stepIndex(slug: OnboardingStepSlug): number {
@@ -47,11 +48,8 @@ export function stepIndex(slug: OnboardingStepSlug): number {
 }
 
 /**
- * Validates a staff ID against the pattern the organization configures
- * (`organizations.employee_id_pattern`; for FMC Abeokuta that is six digits).
- *
- * The pattern is applied rather than hard-coded so a second organization is a row, not a code
- * change, DECISIONS.md D019 keeps the scoping columns even though v1 populates one row.
+ * Validates a member ID against the pattern its cooperative (or institution) sets, if any.
+ * The pattern is data, not code, so a cooperative's rule is a row rather than a release.
  */
 export function matchesEmployeeIdPattern(value: string, pattern: string | null): boolean {
   const trimmed = value.trim();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchesEmployeeIdPattern } from "./onboarding";
+import { isOnboardingComplete, matchesEmployeeIdPattern, nextOnboardingStep } from "./onboarding";
 
 describe("matchesEmployeeIdPattern", () => {
   it("checks an ID against the cooperative's pattern", () => {
@@ -14,5 +14,37 @@ describe("matchesEmployeeIdPattern", () => {
 
   it("fails closed on a malformed pattern", () => {
     expect(matchesEmployeeIdPattern("204817", "([")).toBe(false);
+  });
+});
+
+describe("onboarding without income (BUILD-PLAN 3.3)", () => {
+  const fresh = {
+    hasName: false,
+    hasMembership: false,
+    missingRequiredMemberId: false,
+    hasUploadedPayslip: false,
+    salaryConfirmed: false,
+  };
+
+  it("asks for a name first, then cooperatives", () => {
+    expect(nextOnboardingStep(fresh)).toBe("details");
+    expect(nextOnboardingStep({ ...fresh, hasName: true })).toBe("cooperatives");
+  });
+
+  it("reaches home with a name alone: no member ID, no cooperative, no income", () => {
+    expect(isOnboardingComplete({ ...fresh, hasName: true })).toBe(true);
+    expect(nextOnboardingStep({ ...fresh, hasName: true, hasMembership: true })).toBeNull();
+  });
+
+  it("holds a member back only for a member ID a cooperative requires", () => {
+    const state = { ...fresh, hasName: true, hasMembership: true, missingRequiredMemberId: true };
+    expect(isOnboardingComplete(state)).toBe(false);
+    expect(nextOnboardingStep(state)).toBe("member-id");
+  });
+
+  it("never requires proof of income", () => {
+    const state = { ...fresh, hasName: true, hasMembership: true };
+    expect(isOnboardingComplete(state)).toBe(true);
+    expect(isOnboardingComplete({ ...state, salaryConfirmed: true })).toBe(true);
   });
 });

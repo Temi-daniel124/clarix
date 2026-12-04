@@ -12,7 +12,7 @@ import { ONBOARDING_STEPS, stepIndex, type OnboardingStepSlug } from "@/lib/onbo
  * because the unfilled part here is work still to do, not capacity still available.
  *
  * On desktop the named sequence is shown as well, because there is room for it and knowing the
- * next step is called "Payslip" is more reassuring than knowing it is step three.
+ * next step is called "Member ID" is more reassuring than knowing it is step three.
  */
 export function StepIndicator({ current }: { current: OnboardingStepSlug }) {
   const currentIndex = stepIndex(current);
@@ -47,7 +47,7 @@ export function StepIndicator({ current }: { current: OnboardingStepSlug }) {
           return (
             <li key={step.slug} className="flex items-center gap-2">
               {/* "Account created" is index 0 and is always behind them, so it shows a check
-                  and carries no number. Numbering therefore starts at 1 on "Staff ID", which is
+                  and carries no number. Numbering therefore starts at 1 on "About you", which is
                   what keeps these chips agreeing with the "Step N of 4" line above, they
                   disagreed at first, with the caption saying step 1 while the chip said 2. */}
               <span

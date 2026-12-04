@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, FileText, Loader2, TriangleAlert, Upload, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -43,9 +44,12 @@ export function PayslipUpload({
   userId,
   nextHref = "/onboarding/review",
   heading = "Upload your most recent payslip",
-  intro = "Clarix reads one thing from it: what you earn. That is the figure your deduction limit is worked out from. It is stored privately and no cooperative can see it.",
+  intro = "Clarix reads one thing from it: what you earn. That is the figure your repayment limit is worked out from. It is stored privately and no cooperative can browse it.",
+  skipHref,
 }: {
   userId: string;
+  /** Where "Skip for now" goes, on a journey where proof of income is optional. */
+  skipHref?: string;
   /** Where the review step lives for this journey. Profile re-uploads (6.2) use their own. */
   nextHref?: string;
   heading?: string;
@@ -254,9 +258,17 @@ export function PayslipUpload({
         )}
       </AnimatePresence>
 
-      <Button onClick={process} disabled={!file || busy} className="mt-10 w-full">
-        {busy ? "Working…" : "Process payslip"}
-      </Button>
+      <div className="mt-10 flex items-center gap-4">
+        <Button onClick={process} disabled={!file || busy} className="flex-1">
+          {busy ? "Working…" : "Process payslip"}
+        </Button>
+
+        {skipHref ? (
+          <Button variant="tertiary" render={<Link href={skipHref} />}>
+            Skip for now
+          </Button>
+        ) : null}
+      </div>
     </div>
   );
 }

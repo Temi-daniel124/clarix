@@ -9,8 +9,8 @@ export const metadata: Metadata = { robots: PRIVATE_ROBOTS };
 /**
  * Shell for the onboarding sequence (blueprint 2.1–2.5).
  *
- * Single-column and deliberately quiet: these screens ask an employee for their staff ID and
- * their payslip, and anything competing for attention on that page is a cost. The step indicator
+ * Single-column and deliberately quiet: these screens ask a member for a few short answers, and
+ * anything competing for attention on the page is a cost. The step indicator
  * is rendered per-screen rather than here, because the Welcome Tour sits outside the numbered
  * sequence and should not show one.
  */
